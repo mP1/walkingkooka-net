@@ -79,12 +79,15 @@ public final class ETagList extends AbstractList<ETag> implements ImmutableListD
     @Override
     public ETagList subList(final int from,
                             final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceETags(
-                this.etags.subList(
-                    from,
-                    to
+        return (ETagList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceETags(
+                    this.etags.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

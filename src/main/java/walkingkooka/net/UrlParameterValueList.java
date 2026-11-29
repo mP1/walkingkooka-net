@@ -83,12 +83,15 @@ final class UrlParameterValueList extends AbstractList<String> implements Immuta
     @Override
     public UrlParameterValueList subList(final int from,
                                          final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceStrings(
-                this.strings.subList(
-                    from,
-                    to
+        return (UrlParameterValueList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceStrings(
+                    this.strings.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

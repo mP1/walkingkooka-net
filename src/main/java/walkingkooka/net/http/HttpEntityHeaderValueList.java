@@ -86,12 +86,15 @@ final class HttpEntityHeaderValueList<T> extends AbstractList<T>
     @Override
     public HttpEntityHeaderValueList<T> subList(final int from,
                                                 final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceHttpEntityHeaderValueLists(
-                this.values.subList(
-                    from,
-                    to
+        return (HttpEntityHeaderValueList<T>)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceHttpEntityHeaderValueLists(
+                    this.values.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
