@@ -178,12 +178,9 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
                     );
                     response.setEntity(
                         HttpEntity.EMPTY.setContentType(
-                            MediaType.BINARY
-                        ).setBody(
-                            Binary.with(
-                                "Hello".getBytes(CHARSET)
-                            )
-                        ).setContentLength()
+                                MediaType.TEXT_PLAIN
+                            ).setBodyText("Hello")
+                            .setContentLength()
                     );
                 }
             }
@@ -221,8 +218,9 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
                 "  Request333\n" +
                 "  \n" +
                 "http.response INFO 200 OK\n" +
-                "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
-                "  Content-Length: 5\n",
+                "  http.response.headers DEBUG Content-Type: text/plain\n" +
+                "  Content-Length: 5\n" +
+                "  http.response.body DEBUG Hello\n",
             b.toString()
         );
     }
