@@ -29,6 +29,7 @@ import walkingkooka.logging.CanLogs;
 import walkingkooka.logging.LoggerPath;
 import walkingkooka.logging.LoggingLevel;
 import walkingkooka.net.Url;
+import walkingkooka.net.header.ContentEncoding;
 import walkingkooka.net.header.Cookie;
 import walkingkooka.net.header.CookieName;
 import walkingkooka.net.header.HttpHeaderName;
@@ -222,6 +223,136 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
                 "  Content-Length: 5\n",
+            b.toString()
+        );
+    }
+
+    @Test
+    public void testHandlePostWithRequestCompressedBodyTextAndResponseBodyText() {
+        final StringBuilder b = new StringBuilder();
+
+        this.createHttpHandler(
+            new HttpHandler<HttpHandlerContext>() {
+                @Override
+                public void handle(final HttpRequest request,
+                                   final HttpResponse response,
+                                   final HttpHandlerContext context) {
+                    response.setStatus(
+                        HttpStatusCode.OK.status()
+                    );
+                    response.setEntity(
+                        HttpEntity.EMPTY.setContentType(
+                            MediaType.BINARY
+                        ).setBody(
+                            Binary.with(
+                                "Hello".getBytes(CHARSET)
+                            )
+                        ).setContentLength()
+                    );
+                }
+            }
+        ).handle(
+            HttpRequests.post(
+                HttpTransport.UNSECURED,
+                Url.parseRelative("/file.txt"),
+                HttpProtocolVersion.VERSION_1_0,
+                HttpEntity.EMPTY.addHeader(
+                        HttpHeaderName.COOKIE,
+                        Lists.of(
+                            Cookie.client(
+                                CookieName.with("CookieName123"),
+                                "CookieValue123"
+                            )
+                        )
+                    ).addHeader(
+                        HttpHeaderName.CONTENT_ENCODING,
+                        ContentEncoding.GZIP
+                    ).setBodyText("RequestBody111\nRequest222\nRequest333\n")
+                    .setContentType(MediaType.TEXT_PLAIN)
+                    .setContentLength()
+            ),
+            HttpResponses.recording(),
+            this.createContext(
+                b,
+                "" // enable all loggers
+            )
+        );
+
+        this.checkEquals(
+            "http.request INFO POST /file.txt HTTP/1.0\n" +
+                "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
+                "  Content-Encoding: gzip\n" +
+                "  Content-Type: text/plain\n" +
+                "  Content-Length: 37\n" +
+                "http.response INFO 200 OK\n" +
+                "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
+                "  Content-Length: 5\n",
+            b.toString()
+        );
+    }
+
+    @Test
+    public void testHandlePostWithRequestBodyTextAndResponseCompressedBodyText() {
+        final StringBuilder b = new StringBuilder();
+
+        this.createHttpHandler(
+            new HttpHandler<HttpHandlerContext>() {
+                @Override
+                public void handle(final HttpRequest request,
+                                   final HttpResponse response,
+                                   final HttpHandlerContext context) {
+                    response.setStatus(
+                        HttpStatusCode.OK.status()
+                    );
+                    response.setEntity(
+                        HttpEntity.EMPTY.setContentType(
+                            MediaType.TEXT_PLAIN
+                        ).addHeader(
+                            HttpHeaderName.CONTENT_ENCODING,
+                            ContentEncoding.GZIP
+                        ).setBodyText(
+                            "Compressed text that should not appear in logs"
+                        ).setContentLength()
+                    );
+                }
+            }
+        ).handle(
+            HttpRequests.post(
+                HttpTransport.UNSECURED,
+                Url.parseRelative("/file.bin"),
+                HttpProtocolVersion.VERSION_1_0,
+                HttpEntity.EMPTY.addHeader(
+                        HttpHeaderName.COOKIE,
+                        Lists.of(
+                            Cookie.client(
+                                CookieName.with("CookieName123"),
+                                "CookieValue123"
+                            )
+                        )
+                    ).setBodyText("RequestBody111\nRequest222\nRequest333\n")
+                    .setContentType(MediaType.TEXT_PLAIN)
+                    .setContentLength()
+            ),
+            HttpResponses.recording(),
+            this.createContext(
+                b,
+                "" // enable all loggers
+            )
+        );
+
+        this.checkEquals(
+            "http.request INFO POST /file.bin HTTP/1.0\n" +
+                "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
+                "  Content-Type: text/plain\n" +
+                "  Content-Length: 37\n" +
+                "  http.request.body DEBUG RequestBody111\n" +
+                "  Request222\n" +
+                "  Request333\n" +
+                "  \n" +
+                "http.response INFO 200 OK\n" +
+                "  http.response.headers DEBUG Content-Type: text/plain\n" +
+                "  Content-Encoding: gzip\n" +
+                "  Content-Length: 46\n",
             b.toString()
         );
     }
