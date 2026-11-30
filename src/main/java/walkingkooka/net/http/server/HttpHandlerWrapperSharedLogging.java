@@ -23,6 +23,7 @@ import walkingkooka.logging.LoggingContext;
 import walkingkooka.net.header.HasContentType;
 import walkingkooka.net.header.HttpHeaderName;
 import walkingkooka.net.header.MediaType;
+import walkingkooka.net.http.HasHeaders;
 import walkingkooka.net.http.HttpEntity;
 import walkingkooka.net.http.HttpStatus;
 import walkingkooka.text.LineEnding;
@@ -72,12 +73,15 @@ final class HttpHandlerWrapperSharedLogging<C extends HttpHandlerContext> extend
                 context // LoggingContext
             );
 
-            if (isText(request)) {
-                logBodyText(
-                    HTTP_REQUEST_BODY,
-                    request.bodyText(),
-                    context
-                );
+            // if compressed skip trying to print if content-type is text
+            if (false == isCompressed(request)) {
+                if (isText(request)) {
+                    logBodyText(
+                        HTTP_REQUEST_BODY,
+                        request.bodyText(),
+                        context
+                    );
+                }
             }
 
             this.invokeHandler(
@@ -107,12 +111,14 @@ final class HttpHandlerWrapperSharedLogging<C extends HttpHandlerContext> extend
                 context // LoggingContext
             );
 
-            if (isText(entity)) {
-                logBodyText(
-                    HTTP_RESPONSE_BODY,
-                    entity.bodyText(),
-                    context
-                );
+            if (false == isCompressed(response.entity())) {
+                if (isText(entity)) {
+                    logBodyText(
+                        HTTP_RESPONSE_BODY,
+                        entity.bodyText(),
+                        context
+                    );
+                }
             }
         } finally {
             context.logExit();
@@ -160,6 +166,11 @@ final class HttpHandlerWrapperSharedLogging<C extends HttpHandlerContext> extend
                 context.logExit();
             }
         }
+    }
+
+    private static boolean isCompressed(final HasHeaders hasHeaders) {
+        return HttpHeaderName.CONTENT_ENCODING.header(hasHeaders)
+            .isPresent();
     }
 
     private static boolean isText(final HasContentType hasContentType) {
