@@ -43,6 +43,8 @@ import walkingkooka.text.LineEnding;
 import walkingkooka.text.printer.IndentingPrinter;
 import walkingkooka.text.printer.Printers;
 
+import java.nio.charset.StandardCharsets;
+
 public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrapperSharedTestCase<HttpHandlerWrapperSharedLogging<HttpHandlerContext>, HttpHandlerContext>
     implements HasCharsetTesting,
     HasLineEndingTesting,
@@ -161,7 +163,7 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
     }
 
     @Test
-    public void testHandlePostWithRequestBody() {
+    public void testHandlePostWithRequestBodyText() {
         final StringBuilder b = new StringBuilder();
 
         this.createHttpHandler(
@@ -217,6 +219,70 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
                 "  Request222\n" +
                 "  Request333\n" +
                 "  \n" +
+                "http.response INFO 200 OK\n" +
+                "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
+                "  Content-Length: 5\n",
+            b.toString()
+        );
+    }
+
+    @Test
+    public void testHandlePostWithRequestBodyBinary() {
+        final StringBuilder b = new StringBuilder();
+
+        this.createHttpHandler(
+            new HttpHandler<HttpHandlerContext>() {
+                @Override
+                public void handle(final HttpRequest request,
+                                   final HttpResponse response,
+                                   final HttpHandlerContext context) {
+                    response.setStatus(
+                        HttpStatusCode.OK.status()
+                    );
+                    response.setEntity(
+                        HttpEntity.EMPTY.setContentType(
+                            MediaType.BINARY
+                        ).setBody(
+                            Binary.with(
+                                "Hello".getBytes(CHARSET)
+                            )
+                        ).setContentLength()
+                    );
+                }
+            }
+        ).handle(
+            HttpRequests.post(
+                HttpTransport.UNSECURED,
+                Url.parseRelative("/file.bin"),
+                HttpProtocolVersion.VERSION_1_0,
+                HttpEntity.EMPTY.addHeader(
+                        HttpHeaderName.COOKIE,
+                        Lists.of(
+                            Cookie.client(
+                                CookieName.with("CookieName123"),
+                                "CookieValue123"
+                            )
+                        )
+                    ).setBody(
+                        Binary.with(
+                            "RequestBody111\nRequest222\nRequest333\n"
+                                .getBytes(StandardCharsets.UTF_8)
+                        )
+                    ).setContentType(MediaType.BINARY)
+                    .setContentLength()
+            ),
+            HttpResponses.recording(),
+            this.createContext(
+                b,
+                "" // enable all loggers
+            )
+        );
+
+        this.checkEquals(
+            "http.request INFO POST /file.bin HTTP/1.0\n" +
+                "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
+                "  Content-Type: application/octet-stream\n" +
+                "  Content-Length: 37\n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
                 "  Content-Length: 5\n",
