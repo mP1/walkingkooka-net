@@ -42,6 +42,7 @@ import walkingkooka.props.Properties;
 import walkingkooka.text.HasLineEndingTesting;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.printer.IndentingPrinter;
+import walkingkooka.text.printer.IndentingPrinters;
 import walkingkooka.text.printer.Printers;
 
 import java.nio.charset.StandardCharsets;
@@ -99,10 +100,10 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: text/plain\n" +
-                "  Content-Length: 47\n" +
+                "    Content-Length: 47\n" +
                 "  http.response.body DEBUG ResponseBody111\n" +
-                "  ResponseBody222\n" +
-                "  ResponseBody333\n",
+                "    ResponseBody222\n" +
+                "    ResponseBody333\n",
             b.toString()
         );
     }
@@ -158,7 +159,7 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
-                "  Content-Length: 5\n",
+                "    Content-Length: 5\n",
             b.toString()
         );
     }
@@ -211,15 +212,15 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
         this.checkEquals(
             "http.request INFO POST /file.bin HTTP/1.0\n" +
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
-                "  Content-Type: text/plain\n" +
-                "  Content-Length: 37\n" +
+                "    Content-Type: text/plain\n" +
+                "    Content-Length: 37\n" +
                 "  http.request.body DEBUG RequestBody111\n" +
-                "  Request222\n" +
-                "  Request333\n" +
-                "  \n" +
+                "    Request222\n" +
+                "    Request333\n" +
+                "    \n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: text/plain\n" +
-                "  Content-Length: 5\n" +
+                "    Content-Length: 5\n" +
                 "  http.response.body DEBUG Hello\n",
             b.toString()
         );
@@ -276,12 +277,12 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
         this.checkEquals(
             "http.request INFO POST /file.txt HTTP/1.0\n" +
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
-                "  Content-Encoding: gzip\n" +
-                "  Content-Type: text/plain\n" +
-                "  Content-Length: 37\n" +
+                "    Content-Encoding: gzip\n" +
+                "    Content-Type: text/plain\n" +
+                "    Content-Length: 37\n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: text/plain\n" +
-                "  Content-Length: 5\n" +
+                "    Content-Length: 5\n" +
                 "  http.response.body DEBUG Hello\n",
             b.toString()
         );
@@ -339,16 +340,16 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
         this.checkEquals(
             "http.request INFO POST /file.bin HTTP/1.0\n" +
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
-                "  Content-Type: text/plain\n" +
-                "  Content-Length: 37\n" +
+                "    Content-Type: text/plain\n" +
+                "    Content-Length: 37\n" +
                 "  http.request.body DEBUG RequestBody111\n" +
-                "  Request222\n" +
-                "  Request333\n" +
-                "  \n" +
+                "    Request222\n" +
+                "    Request333\n" +
+                "    \n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: text/plain\n" +
-                "  Content-Encoding: gzip\n" +
-                "  Content-Length: 46\n",
+                "    Content-Encoding: gzip\n" +
+                "    Content-Length: 46\n",
             b.toString()
         );
     }
@@ -405,11 +406,11 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
         this.checkEquals(
             "http.request INFO POST /file.bin HTTP/1.0\n" +
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
-                "  Content-Type: application/octet-stream\n" +
-                "  Content-Length: 37\n" +
+                "    Content-Type: application/octet-stream\n" +
+                "    Content-Length: 37\n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: text/plain\n" +
-                "  Content-Length: 5\n" +
+                "    Content-Length: 5\n" +
                 "  http.response.body DEBUG Hello\n",
             b.toString()
         );
@@ -470,11 +471,11 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
         this.checkEquals(
             "http.request INFO POST /file.bin HTTP/1.0\n" +
                 "  http.request.headers DEBUG Cookie: CookieName123=CookieValue123;\n" +
-                "  Content-Type: application/octet-stream\n" +
-                "  Content-Length: 37\n" +
+                "    Content-Type: application/octet-stream\n" +
+                "    Content-Length: 37\n" +
                 "http.response INFO 200 OK\n" +
                 "  http.response.headers DEBUG Content-Type: application/octet-stream\n" +
-                "  Content-Length: 5\n",
+                "    Content-Length: 5\n",
             b.toString()
         );
     }
@@ -487,9 +488,7 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
     @Override
     public HttpHandlerContext createContext() {
         return this.createContext(
-            Printers.sink(
-                LINE_ENDING
-            ).indenting(INDENTATION),
+            new StringBuilder(),
             ""
         );
     }
@@ -497,10 +496,13 @@ public final class HttpHandlerWrapperSharedLoggingTest extends HttpHandlerWrappe
     private HttpHandlerContext createContext(final StringBuilder b,
                                              final String properties) {
         return this.createContext(
-            Printers.stringBuilder(
-                b,
-                LINE_ENDING
-            ).indenting(INDENTATION),
+            IndentingPrinters.hangingIndent(
+                Printers.stringBuilder(
+                    b,
+                    LINE_ENDING
+                ),
+                INDENTATION
+            ),
             properties
         );
     }
