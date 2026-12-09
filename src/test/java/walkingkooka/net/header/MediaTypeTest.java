@@ -98,8 +98,6 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         );
     }
 
-    // parse ...........................................................................................................
-
     // setType .........................................................................................................
 
     @Test
@@ -141,14 +139,22 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testSetTypeSame() {
         final MediaType mediaType = this.createHeader();
-        assertSame(mediaType, mediaType.setType(TYPE));
+        assertSame(
+            mediaType,
+            mediaType.setType(TYPE)
+        );
     }
 
     @Test
     public void testSetTypeSameDifferentCase() {
         final MediaType mediaType = this.createHeader();
         this.checkNotEquals(TYPE, TYPE.toUpperCase());
-        assertSame(mediaType, mediaType.setType(TYPE.toUpperCase()));
+        assertSame(
+            mediaType,
+            mediaType.setType(
+                TYPE.toUpperCase()
+            )
+        );
     }
 
     @Test
@@ -156,7 +162,12 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType mediaType = this.createHeader();
         final String type = "different";
         final MediaType different = mediaType.setType(type);
-        this.typeSubTypeSuffixAndParametersCheck(different, type, SUBTYPE, PARAMETERS);
+        this.typeSubTypeSuffixAndParametersCheck(
+            different,
+            type,
+            SUBTYPE,
+            PARAMETERS
+        );
     }
 
     // setSubType ......................................................................................................
@@ -227,7 +238,12 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType mediaType = this.createHeader();
         final String subtype = "different";
         final MediaType different = mediaType.setSubType(subtype);
-        this.typeSubTypeSuffixAndParametersCheck(different, TYPE, subtype, PARAMETERS);
+        this.typeSubTypeSuffixAndParametersCheck(
+            different,
+            TYPE,
+            subtype,
+            PARAMETERS
+        );
     }
 
     // setSuffix........................................................................................................
@@ -582,11 +598,15 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         this.typeSubTypeSuffixAndParametersCheck(with16,
             "text",
             "plain",
-            Maps.of(MediaTypeParameterName.CHARSET, utf16));
+            Maps.of(
+                MediaTypeParameterName.CHARSET, utf16)
+        );
         this.typeSubTypeSuffixAndParametersCheck(with8,
             "text",
             "plain",
-            Maps.of(MediaTypeParameterName.CHARSET, utf8));
+            Maps.of(
+                MediaTypeParameterName.CHARSET, utf8)
+        );
     }
 
     @Test
@@ -638,8 +658,10 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             with16,
             "text",
             "plain",
-            Maps.of(MediaTypeParameterName.CHARSET, charset,
-                MediaTypeParameterName.Q, 0.5f)
+            Maps.of(
+                MediaTypeParameterName.CHARSET, charset,
+                MediaTypeParameterName.Q, 0.5f
+            )
         );
 
         this.typeSubTypeSuffixAndParametersCheck(
@@ -720,7 +742,8 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
                                        final Charset expected) {
         this.checkEquals(
             expected,
-            MediaType.parse(text).acceptCharset(defaultCharset),
+            MediaType.parse(text)
+                .acceptCharset(defaultCharset),
             () -> "acceptCharset of " + text + " with defaultCharset " + defaultCharset
         );
     }
@@ -797,9 +820,12 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     private void contentTypeCharsetAndCheck(final String text,
                                             final Charset defaultCharset,
                                             final Charset expected) {
-        this.checkEquals(expected,
-            MediaType.parse(text).contentTypeCharset(defaultCharset),
-            () -> "contentTypeCharset of " + text + " with defaultCharset " + defaultCharset);
+        this.checkEquals(
+            expected,
+            MediaType.parse(text)
+                .contentTypeCharset(defaultCharset),
+            () -> "contentTypeCharset of " + text + " with defaultCharset " + defaultCharset
+        );
     }
 
     // qWeight .........................................................................................................
@@ -949,8 +975,6 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         );
     }
 
-    // ParseStringTesting ..............................................................................................
-
     @Override
     public MediaType parseString(final String text) {
         return MediaType.parse(text);
@@ -960,20 +984,29 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testParseListNullFails() {
-        assertThrows(NullPointerException.class, () -> MediaType.parseList(null));
+        assertThrows(
+            NullPointerException.class,
+            () -> MediaType.parseList(null)
+        );
     }
 
     @Test
     public void testParseListEmptyFails() {
-        assertThrows(IllegalArgumentException.class, () -> MediaType.parseList(""));
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> MediaType.parseList("")
+        );
     }
 
     @Test
     public void testParseList() {
-        this.checkEquals(Lists.of(
+        this.checkEquals(
+            Lists.of(
                 MediaType.with("type1", "subtype1"),
-                MediaType.with("type2", "subtype2")),
-            MediaType.parseList("type1/subtype1,type2/subtype2"));
+                MediaType.with("type2", "subtype2")
+            ),
+            MediaType.parseList("type1/subtype1,type2/subtype2")
+        );
     }
 
     // test ............................................................................................................
@@ -986,8 +1019,14 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testTestWithSelfDifferentCase() {
         this.testTrue(
-            MediaType.with("type", "subtype"),
-            MediaType.with("TYPE", "SUBTYPE")
+            MediaType.with(
+                "type",
+                "subtype"
+            ),
+            MediaType.with(
+                "TYPE",
+                "SUBTYPE"
+            )
         );
     }
 
@@ -1010,16 +1049,31 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testTestSameTypeWildcardSubType() {
         final String type = "custom";
+
         this.testTrue(
-            MediaType.with(type, MediaType.WILDCARD.string()),
-            MediaType.with(type, SUBTYPE)
+            MediaType.with(
+                type,
+                MediaType.WILDCARD.string()
+            ),
+            MediaType.with(
+                type,
+                SUBTYPE
+            )
         );
     }
 
     @Test
     public void testTestDifferentTypeWildcardSubType() {
-        this.testFalse(MediaType.with("custom", MediaType.WILDCARD.string()),
-            MediaType.with("different", SUBTYPE));
+        this.testFalse(
+            MediaType.with(
+                "custom",
+                MediaType.WILDCARD.string()
+            ),
+            MediaType.with(
+                "different",
+                SUBTYPE
+            )
+        );
     }
 
     @Test
@@ -1306,7 +1360,12 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     private void acceptAndCheck(final MediaType mediaType) {
-        this.checkEquals(Accept.with(Lists.of(mediaType)), mediaType.accept());
+        this.checkEquals(
+            Accept.with(
+                Lists.of(mediaType)
+            ),
+            mediaType.accept()
+        );
     }
 
     // isNonSpecific.....................................................................................................
@@ -1347,7 +1406,8 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
                                        final boolean expected) {
         this.checkEquals(
             expected,
-            MediaType.parse(mimeType).isNonStandard(),
+            MediaType.parse(mimeType)
+                .isNonStandard(),
             mimeType
         );
     }
@@ -1395,19 +1455,25 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testEqualsParameterNameDifferentCase() {
-        this.checkEqualsAndHashCode(MediaType.parse("type/subType; parameter123=value456"),
-            MediaType.parse("type/subType; PARAMETER123=value456"));
+        this.checkEqualsAndHashCode(
+            MediaType.parse("type/subType; parameter123=value456"),
+            MediaType.parse("type/subType; PARAMETER123=value456")
+        );
     }
 
     @Test
     public void testEqualsParameterValueDifferentCase() {
-        this.checkNotEquals(MediaType.parse("type/subType; parameter123=value456"),
-            MediaType.parse("type/subType; parameter123=VALUE456"));
+        this.checkNotEquals(
+            MediaType.parse("type/subType; parameter123=value456"),
+            MediaType.parse("type/subType; parameter123=VALUE456")
+        );
     }
 
     @Test
     public void testEqualsDifferentMimeType() {
-        this.checkNotEquals(MediaType.parse("major/different"));
+        this.checkNotEquals(
+            MediaType.parse("major/different")
+        );
     }
 
     @Test
@@ -1441,29 +1507,44 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testEqualsDifferentParameter2() {
-        checkNotEquals(MediaType.parse("major/minor;parameter=value"),
-            MediaType.parse("major/minor;different=value"));
+        checkNotEquals(
+            MediaType.parse("major/minor;parameter=value"),
+            MediaType.parse("major/minor;different=value")
+        );
     }
 
     @Test
     public void testEqualsDifferentParameterOrderStillEqual() {
-        checkEqualsAndHashCode(MediaType.parse("a/b;x=1;y=2"),
+        this.checkEqualsAndHashCode(
+            MediaType.parse("a/b;x=1;y=2"),
             MediaType.parse("a/b;y=2;x=1"));
     }
 
     @Test
     public void testEqualsParsedAndBuild() {
-        checkEqualsAndHashCode(MediaType.with("major", "minor"), MediaType.parse("major/minor"));
+        this.checkEqualsAndHashCode(
+            MediaType.with(
+                "major",
+                "minor"
+            ),
+            MediaType.parse("major/minor")
+        );
     }
 
     @Test
     public void testEqualsParameterOrderIrrelevant() {
-        checkEqualsAndHashCode(MediaType.parse("type/subtype;a=1;b=2;c=3"), MediaType.parse("type/subtype;c=3;b=2;a=1"));
+        this.checkEqualsAndHashCode(
+            MediaType.parse("type/subtype;a=1;b=2;c=3"),
+            MediaType.parse("type/subtype;c=3;b=2;a=1")
+        );
     }
 
     @Test
     public void testEqualsDifferentWhitespaceSameParametersStillEqual() {
-        checkEqualsAndHashCode(MediaType.parse("a/b;   x=1"), MediaType.parse("a/b;x=1"));
+        this.checkEqualsAndHashCode(
+            MediaType.parse("a/b;   x=1"),
+            MediaType.parse("a/b;x=1")
+        );
     }
 
     // equalsIgnoringParameters.........................................................................................
@@ -1484,7 +1565,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             true);
     }
 
-    // equalsOnlyPresentParameters.........................................................................................
+    // equalsOnlyPresentParameters......................................................................................
 
     @Test
     public void testEqualsOnlyPresentParametersDifferent() {
@@ -1526,30 +1607,39 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             true);
     }
 
-    // toString........................................................................................................
+    // toString.........................................................................................................
 
     @Test
     public void testToStringParse() {
         final String text = "type/subtype";
-        this.toStringAndCheck(MediaType.parse(text), text);
+        this.toStringAndCheck(
+            MediaType.parse(text),
+            text
+        );
     }
 
     @Test
     public void testToStringParseWithParameters() {
-        this.toStringAndCheck(MediaType.parse("type/subtype;a=b;c=d"),
-            "type/subtype; a=b; c=d");
+        this.toStringAndCheck(
+            MediaType.parse("type/subtype;a=b;c=d"),
+            "type/subtype; a=b; c=d"
+        );
     }
 
     @Test
     public void testToStringParseWithParametersWithQuotes() {
-        this.toStringAndCheck(MediaType.parse("type/subtype;a=b;c=\"d e\""),
-            "type/subtype; a=b; c=\"d e\"");
+        this.toStringAndCheck(
+            MediaType.parse("type/subtype;a=b;c=\"d e\""),
+            "type/subtype; a=b; c=\"d e\""
+        );
     }
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(MediaType.with(TYPE, SUBTYPE),
-            TYPE + "/" + SUBTYPE);
+        this.toStringAndCheck(
+            MediaType.with(TYPE, SUBTYPE),
+            TYPE + "/" + SUBTYPE
+        );
     }
 
     @Test
