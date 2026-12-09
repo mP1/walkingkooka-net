@@ -82,22 +82,16 @@ abstract class MediaTypeHeaderParser extends HeaderParserWithParameters<MediaTyp
 
         this.requireSlash();
 
-        return MediaType.withParameters(
-            type,
-            this.subType(),
-            this.suffix(),
-            MediaType.NO_PARAMETERS
-        );
+        return MediaType.ALL.setType(type)
+            .setSubType(this.subType())
+            .setSuffix(this.suffix());
     }
 
     @Override //
     final MediaType value() {
-        return MediaType.withParameters(
-            this.type(),
-            this.subType(),
-            this.suffix(),
-            MediaType.NO_PARAMETERS
-        );
+        return MediaType.ALL.setType(this.type())
+            .setSubType(this.subType())
+            .setSuffix(this.suffix());
     }
 
     /**
