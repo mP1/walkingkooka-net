@@ -33,16 +33,19 @@ abstract class ETagHeaderParser extends HeaderParser {
         super(text);
     }
 
-    @Override final void whitespace() {
+    @Override //
+    final void whitespace() {
         this.skipWhitespace(); // skip whitespace
     }
 
-    @Override final void keyValueSeparator() {
+    @Override //
+    final void keyValueSeparator() {
         this.failInvalidCharacter();
     }
 
-    @Override final void wildcard() {
-        if (!this.requireValue) {
+    @Override //
+    final void wildcard() {
+        if (false == this.requireValue) {
             this.failInvalidCharacter();
         }
         this.etag(ETag.wildcard());
@@ -50,14 +53,14 @@ abstract class ETagHeaderParser extends HeaderParser {
         this.requireValue = false;
     }
 
-    @Override
-    void slash() {
+    @Override //
+    final void slash() {
         this.failInvalidCharacter();
     }
 
-    @Override
-    void quotedText() {
-        if (!this.requireValue) {
+    @Override //
+    final void quotedText() {
+        if (false == this.requireValue) {
             this.failInvalidCharacter();
         }
 
@@ -69,22 +72,23 @@ abstract class ETagHeaderParser extends HeaderParser {
     /**
      * Comments are not allowed within ETAGS.
      */
-    @Override final void comment() {
+    @Override //
+    final void comment() {
         this.failCommentPresent();
     }
 
-    @Override
-    void token() {
+    @Override //
+    final void token() {
         if ('W' != this.character()) {
             this.failInvalidCharacter();
         }
         // W must be following etag in quotes...
-        if (!this.requireValue) {
+        if (false == this.requireValue) {
             this.failInvalidCharacter();
         }
         this.position++;
 
-        if (!this.hasMoreCharacters()) {
+        if (false == this.hasMoreCharacters()) {
             fail(incompleteWeakIndicator(text));
         }
         if ('/' != this.character()) {
@@ -95,8 +99,8 @@ abstract class ETagHeaderParser extends HeaderParser {
         this.requireValue = true;
     }
 
-    @Override
-    void endOfText() {
+    @Override //
+    final void endOfText() {
         if (this.requireValue) {
             this.missingValue();
         }
@@ -122,8 +126,8 @@ abstract class ETagHeaderParser extends HeaderParser {
         .toString("e tag quoted value character")//
         .build();
 
-    @Override
-    void missingValue() {
+    @Override //
+    final void missingValue() {
         this.failMissingValue(VALUE);
     }
 
