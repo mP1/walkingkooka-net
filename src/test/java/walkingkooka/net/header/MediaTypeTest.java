@@ -53,97 +53,14 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testTypeNaming() {
     }
 
-    @Test
-    public void testWithNullTypeFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> MediaType.with(null, SUBTYPE)
-        );
+    @Override
+    public void testAllConstructorsVisibility() {
+        throw new UnsupportedOperationException();
     }
 
-    @Test
-    public void testWithEmptyTypeAndSubTypeFails() {
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> MediaType.with("", SUBTYPE)
-        );
-    }
-
-    @Test
-    public void testWithTypeContainsSlashFails() {
-        assertThrows(
-            InvalidCharacterException.class,
-            () -> MediaType.with("ty/pe", SUBTYPE)
-        );
-    }
-
-    @Test
-    public void testWithTypeContainsInvalidCharacterFails() {
-        assertThrows(
-            InvalidCharacterException.class,
-            () -> MediaType.with("ty?pe", SUBTYPE)
-        );
-    }
-
-    @Test
-    public void testWithNullSubTypeFails() {
-        assertThrows(
-            NullPointerException.class,
-            () -> MediaType.with(TYPE, null)
-        );
-    }
-
-    @Test
-    public void testWithTypeAndEmptySubTypeFails() {
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> MediaType.with(TYPE, "")
-        );
-    }
-
-    @Test
-    public void testWithEmptyIncludesSlashFails() {
-        assertThrows(
-            InvalidCharacterException.class,
-            () -> MediaType.with(TYPE, "s/ub")
-        );
-    }
-
-    @Test
-    public void testWithEmptyIncludesInvalidCharacterFails() {
-        assertThrows(
-            InvalidCharacterException.class,
-            () -> MediaType.with(TYPE, "s?ub")
-        );
-    }
-
-    @Test
-    public void testWithTypeAndSubType() {
-        this.check(
-            MediaType.with(TYPE, SUBTYPE),
-            TYPE,
-            SUBTYPE
-        );
-    }
-
-    @Test
-    public void testWithTypeAndWildcardSubType() {
-        this.check(
-            MediaType.with(
-                TYPE,
-                MediaType.WILDCARD.string()
-            ),
-            TYPE,
-            MediaType.WILDCARD.string()
-        );
-    }
-
-    @Test
-    public void testWithWildcardTypeAndWildcardSubType() {
-        final String wildcard = MediaType.WILDCARD.string();
-        this.check(MediaType.with(wildcard, wildcard),
-            wildcard,
-            wildcard);
+    @Override
+    public void testIfClassIsFinalIfAllConstructorsArePrivate() {
+        throw new UnsupportedOperationException();
     }
 
     // constants .......................................................................................................

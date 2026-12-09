@@ -136,7 +136,7 @@ public final class AcceptTest extends HeaderWithValueTestCase<Accept, List<Media
     public void testTestUnmatched2() {
         this.testFalse(
             Accept.parse("text/plain,image/bmp"),
-            MediaType.with("text", "bmp")
+            MediaType.parse("text/bmp")
         );
     }
 

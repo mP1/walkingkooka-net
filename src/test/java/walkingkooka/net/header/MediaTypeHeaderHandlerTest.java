@@ -25,9 +25,18 @@ public final class MediaTypeHeaderHandlerTest extends
 
     @Test
     public void testContentType() {
-        this.parseAndToTextAndCheck("type1/subType1; p1=v1",
-            MediaType.with("type1", "subType1")
-                .setParameters(Maps.of(MediaTypeParameterName.with("p1"), "v1")));
+        this.parseAndToTextAndCheck(
+            "type1/subType1; p1=v1",
+            new MediaType(
+                "type1",
+                "subType1",
+                MediaType.NO_SUFFIX,
+                Maps.of(
+                    MediaTypeParameterName.with("p1"),
+                    "v1"
+                )
+            )
+        );
     }
 
     @Override

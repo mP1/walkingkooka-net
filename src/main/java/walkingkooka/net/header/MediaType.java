@@ -23,6 +23,7 @@ import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasQualityFactor;
 import walkingkooka.props.Properties;
 import walkingkooka.text.CaseSensitivity;
+import walkingkooka.text.CharSequences;
 import walkingkooka.text.CharacterConstant;
 import walkingkooka.text.HasCaseSensitivity;
 import walkingkooka.text.Whitespace;
@@ -266,9 +267,30 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Creates and then registers the constant.
      */
     static private MediaType registerConstant(final String text) {
-        final MediaType mimeType = parse(text);
-        CONSTANTS.put(text, mimeType);
-        return mimeType;
+        final int slash = text.indexOf(
+            TYPE_SUBTYPE_SEPARATOR.character()
+        );
+
+        final MediaType mediaType = with(
+            CharSequences.failIfNullOrEmpty(
+                text.substring(
+                    0,
+                    slash
+                ),
+                "type"
+            ),
+            CharSequences.failIfNullOrEmpty(
+                text.substring(
+                    slash + 1
+                ),
+                "subType"
+            )
+        );
+        CONSTANTS.put(
+            text,
+            mediaType
+        );
+        return mediaType;
     }
 
     /**
@@ -299,11 +321,9 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
     /**
      * Creates a {@link MediaType} using the already broken type and sub types. It is not possible to pass parameters with or without values.
      */
-    public static MediaType with(final String type,
-                                 final String subType) {
-        checkType(type);
-        checkSubType(subType);
-
+    // @VisibleForTesting
+    static MediaType with(final String type,
+                          final String subType) {
         return withParameters(
             type,
             subType,
@@ -316,15 +336,20 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Factory method called by various setters and parsers, that tries to match constants before creating an actual new
      * instance.
      */
+    // @VisibleForTesting
     static MediaType withParameters(final String type,
                                     final String subType,
                                     final Optional<String> suffix,
                                     final Map<MediaTypeParameterName<?>, Object> parameters) {
-        final MediaType result = parameters.isEmpty() && false == suffix.isPresent() ?
-            CONSTANTS.get(type + TYPE_SUBTYPE_SEPARATOR.character() + subType) :
+        final MediaType mediaType = parameters.isEmpty() && suffix.isEmpty() ?
+            CONSTANTS.get(
+                type +
+                    TYPE_SUBTYPE_SEPARATOR.character() +
+                    subType
+            ) :
             null;
-        return null != result ?
-            result :
+        return null != mediaType ?
+            mediaType :
             new MediaType(
                 type,
                 subType,
@@ -338,10 +363,11 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
     /**
      * Private constructor
      */
-    private MediaType(final String type,
-                      final String subType,
-                      final Optional<String> suffix,
-                      final Map<MediaTypeParameterName<?>, Object> parameters) {
+    // @VisibleForTesting
+    MediaType(final String type,
+              final String subType,
+              final Optional<String> suffix,
+              final Map<MediaTypeParameterName<?>, Object> parameters) {
         super(
             // note non empty parameters will be appended in super-class
             type +
