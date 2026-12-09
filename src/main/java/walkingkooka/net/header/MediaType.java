@@ -603,9 +603,11 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
     public MediaType clearParameters() {
         return this.parameters.isEmpty() ?
             this :
-            with(
+            withParameters(
                 this.type,
-                this.subType
+                this.subType,
+                this.suffix,
+                NO_PARAMETERS
             );
     }
 

@@ -506,6 +506,17 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         );
     }
 
+    @Test
+    public void testClearParametersWitSuffixAndParameters() {
+        final MediaType mediaType = MediaType.TEXT_PLAIN.setSuffix(SUFFIX);
+
+        this.checkEquals(
+            mediaType,
+            mediaType.setCharset(CharsetName.UTF_8)
+                .clearParameters()
+        );
+    }
+
     // setBoundary .....................................................................................................
 
     @Test
