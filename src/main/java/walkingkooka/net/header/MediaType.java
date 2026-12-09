@@ -464,12 +464,20 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Would be setter that returns a {@link MediaType} with the given suffix creating a new instance if necessary.
      */
     public MediaType setSuffix(final Optional<String> suffix) {
-        checkSuffix(suffix);
-
         final MediaType mediaType;
+
         if (this.suffix.equals(suffix)) {
             mediaType = this;
         } else {
+            Objects.requireNonNull(suffix, "suffix");
+
+            if (suffix.isPresent()) {
+                MediaTypeHeaderParser.SUFFIX.failIfNullOrEmptyOrFalse(
+                    "suffix",
+                    suffix.get()
+                );
+            }
+
             mediaType = this.replace(
                 this.type,
                 this.subType,
@@ -495,19 +503,6 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
     //   name, and "+bar" is the structured suffix.  A media type such as
     //   "application/foo+bar+baz" is not allowed.
     private final Optional<String> suffix;
-
-    private static Optional<String> checkSuffix(final Optional<String> suffix) {
-        Objects.requireNonNull(suffix, "suffix");
-
-        if (suffix.isPresent()) {
-            MediaTypeHeaderParser.SUFFIX.failIfNullOrEmptyOrFalse(
-                "suffix",
-                suffix.get()
-            );
-        }
-
-        return suffix;
-    }
 
     /**
      * Returns true if this media type is probably binary, such as {@link #BINARY} or image.
