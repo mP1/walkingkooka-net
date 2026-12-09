@@ -109,7 +109,7 @@ abstract class ETagHeaderParser extends HeaderParser {
     abstract void etag(final ETag etag);
 
     boolean requireValue = true;
-    String value = null;
+
     ETagValidator validator = ETagValidator.STRONG;
 
     /**
