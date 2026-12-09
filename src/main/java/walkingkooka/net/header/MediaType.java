@@ -428,7 +428,6 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Would be setter that returns an instance with the new subType, creating a new instance if required.
      */
     public MediaType setSubType(final String subType) {
-        checkSubType(subType);
         return CASE_SENSITIVITY.equals(
             this.subType,
             subType
@@ -436,20 +435,16 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
             this :
             this.replace(
                 this.type,
-                subType,
+                MediaTypeHeaderParser.SUB_TYPE.failIfNullOrEmptyOrFalse(
+                    "subType",
+                    subType
+                ),
                 this.suffix,
                 this.parameters
             );
     }
 
     private final String subType;
-
-    private static String checkSubType(final String subType) {
-        return MediaTypeHeaderParser.SUB_TYPE.failIfNullOrEmptyOrFalse(
-            "subType",
-            subType
-        );
-    }
 
     // suffix...........................................................................................................
 
