@@ -17,7 +17,6 @@
 
 package walkingkooka.net.header;
 
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import walkingkooka.InvalidCharacterException;
 import walkingkooka.collect.list.Lists;
@@ -94,15 +93,6 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     // parse ...........................................................................................................
-
-    @Test
-    @Override
-    public void testParseStringEmptyFails() {
-        Assertions.assertThrows(
-            IllegalArgumentException.class,
-            () -> MediaType.parse("")
-        );
-    }
 
     // setType .........................................................................................................
 
