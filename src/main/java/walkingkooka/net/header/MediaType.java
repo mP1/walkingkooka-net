@@ -395,9 +395,10 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Would be setter that returns an instance with the new type, creating a new instance if required.
      */
     public MediaType setType(final String type) {
-        return CASE_SENSITIVITY.equals(this.type, type) ?
-            this :
-            this.replace(
+        if (CASE_SENSITIVITY.equals(this.type, type)) {
+            return this;
+        } else {
+            return withParameters(
                 MediaTypeHeaderParser.TYPE.failIfNullOrEmptyOrFalse(
                     "type",
                     type
@@ -406,6 +407,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
                 this.suffix,
                 this.parameters
             );
+        }
     }
 
     private final String type;
@@ -423,12 +425,13 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Would be setter that returns an instance with the new subType, creating a new instance if required.
      */
     public MediaType setSubType(final String subType) {
-        return CASE_SENSITIVITY.equals(
+        if (CASE_SENSITIVITY.equals(
             this.subType,
             subType
-        ) ?
-            this :
-            this.replace(
+        )) {
+            return this;
+        } else {
+            return withParameters(
                 this.type,
                 MediaTypeHeaderParser.SUB_TYPE.failIfNullOrEmptyOrFalse(
                     "subType",
@@ -437,6 +440,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
                 this.suffix,
                 this.parameters
             );
+        }
     }
 
     private final String subType;
@@ -468,7 +472,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
                 );
             }
 
-            mediaType = this.replace(
+            mediaType = withParameters(
                 this.type,
                 this.subType,
                 suffix,
@@ -617,7 +621,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
             newParameters.putAll(parameters);
             newParameters.put(name, value);
 
-            after = this.replace(
+            after = withParameters(
                 this.type,
                 this.subType,
                 this.suffix,
@@ -632,24 +636,10 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
 
     @Override
     MediaType replaceParameters(final Map<MediaTypeParameterName<?>, Object> parameters) {
-        return this.replace(
+        return withParameters(
             this.type,
             this.subType,
             this.suffix,
-            parameters
-        );
-    }
-
-    // replace..........................................................................................................
-
-    private MediaType replace(final String type,
-                              final String subType,
-                              final Optional<String> suffix,
-                              final Map<MediaTypeParameterName<?>, Object> parameters) {
-        return withParameters(
-            type,
-            subType,
-            suffix,
             parameters
         );
     }
