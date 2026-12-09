@@ -156,7 +156,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType mediaType = this.createHeader();
         final String type = "different";
         final MediaType different = mediaType.setType(type);
-        this.check(different, type, SUBTYPE, PARAMETERS);
+        this.typeSubTypeSuffixAndParametersCheck(different, type, SUBTYPE, PARAMETERS);
     }
 
     // setSubType ......................................................................................................
@@ -227,7 +227,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType mediaType = this.createHeader();
         final String subtype = "different";
         final MediaType different = mediaType.setSubType(subtype);
-        this.check(different, TYPE, subtype, PARAMETERS);
+        this.typeSubTypeSuffixAndParametersCheck(different, TYPE, subtype, PARAMETERS);
     }
 
     // setSuffix........................................................................................................
@@ -276,7 +276,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     private void setSuffixAndCheck(final MediaType mediaType,
                                    final Optional<String> suffix) {
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             mediaType.setSuffix(suffix),
             mediaType.type(),
             mediaType.subType(),
@@ -420,7 +420,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType mediaType = this.createHeader();
         final Map<MediaTypeParameterName<?>, Object> parameters = MediaType.NO_PARAMETERS;
         final MediaType different = mediaType.setParameters(parameters);
-        this.check(different, TYPE, SUBTYPE, parameters);
+        this.typeSubTypeSuffixAndParametersCheck(different, TYPE, SUBTYPE, parameters);
     }
 
     @Test
@@ -431,56 +431,10 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             "value789"
         );
         final MediaType different = mediaType.setParameters(parameters);
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             different,
             TYPE,
             SUBTYPE,
-            parameters
-        );
-    }
-
-    private void check(final MediaType mediaType, final String type, final String subtype) {
-        this.check(mediaType, type, subtype, MediaType.NO_PARAMETERS);
-    }
-
-    private void check(final MediaType mediaType,
-                       final String type,
-                       final String subtype,
-                       final Map<MediaTypeParameterName<?>, Object> parameters) {
-        this.check(
-            mediaType,
-            type,
-            subtype,
-            MediaType.NO_SUFFIX,
-            parameters
-        );
-    }
-
-    private void check(final MediaType mediaType,
-                       final String type,
-                       final String subtype,
-                       final Optional<String> suffix,
-                       final Map<MediaTypeParameterName<?>, Object> parameters) {
-        this.checkEquals(
-            type,
-            mediaType.type(),
-            () -> "type=" + mediaType
-        );
-
-        this.checkEquals(
-            subtype,
-            mediaType.subType(),
-            () -> "subType=" + mediaType
-        );
-
-        this.checkEquals(
-            suffix,
-            mediaType.suffix(),
-            () -> "suffix " + mediaType
-        );
-
-        this.parametersAndCheck(
-            mediaType,
             parameters
         );
     }
@@ -541,7 +495,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetBoundary() {
         final MediaTypeBoundary boundary = MediaTypeBoundary.with("boundary123");
 
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             MediaType.MULTIPART_FORM_DATA.setBoundary(boundary),
             "multipart",
             "form-data",
@@ -574,7 +528,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             different
         );
 
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             different,
             "multipart",
             "form-data",
@@ -598,7 +552,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testSetCharset() {
         final CharsetName utf8 = CharsetName.UTF_8;
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             MediaType.TEXT_PLAIN.setCharset(utf8),
             "text",
             "plain",
@@ -625,11 +579,11 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType with16 = with8.setCharset(utf16);
         assertNotSame(with8, with16);
 
-        this.check(with16,
+        this.typeSubTypeSuffixAndParametersCheck(with16,
             "text",
             "plain",
             Maps.of(MediaTypeParameterName.CHARSET, utf16));
-        this.check(with8,
+        this.typeSubTypeSuffixAndParametersCheck(with8,
             "text",
             "plain",
             Maps.of(MediaTypeParameterName.CHARSET, utf8));
@@ -652,14 +606,14 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final Map<MediaTypeParameterName<?>, Object> parameters2 = Maps.of(MediaTypeParameterName.CHARSET, utf16,
             MediaTypeParameterName.Q, 0.5f);
 
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             with16,
             "text",
             "plain",
             parameters2
         );
 
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             with8,
             "text",
             "plain",
@@ -680,7 +634,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
         assertNotSame(without, with16);
 
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             with16,
             "text",
             "plain",
@@ -688,7 +642,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
                 MediaTypeParameterName.Q, 0.5f)
         );
 
-        this.check(
+        this.typeSubTypeSuffixAndParametersCheck(
             without,
             "text",
             "plain",
@@ -1717,6 +1671,48 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Override
     public boolean isResponse() {
         return true;
+    }
+
+    private void typeSubTypeSuffixAndParametersCheck(final MediaType mediaType,
+                                                     final String type,
+                                                     final String subtype,
+                                                     final Map<MediaTypeParameterName<?>, Object> parameters) {
+        this.typeSubTypeSuffixAndParametersCheck(
+            mediaType,
+            type,
+            subtype,
+            MediaType.NO_SUFFIX,
+            parameters
+        );
+    }
+
+    private void typeSubTypeSuffixAndParametersCheck(final MediaType mediaType,
+                                                     final String type,
+                                                     final String subtype,
+                                                     final Optional<String> suffix,
+                                                     final Map<MediaTypeParameterName<?>, Object> parameters) {
+        this.checkEquals(
+            type,
+            mediaType.type(),
+            () -> "type=" + mediaType
+        );
+
+        this.checkEquals(
+            subtype,
+            mediaType.subType(),
+            () -> "subType=" + mediaType
+        );
+
+        this.checkEquals(
+            suffix,
+            mediaType.suffix(),
+            () -> "suffix " + mediaType
+        );
+
+        this.parametersAndCheck(
+            mediaType,
+            parameters
+        );
     }
 
     // Class............................................................................................................
