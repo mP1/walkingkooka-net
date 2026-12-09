@@ -43,9 +43,15 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     private final static String TYPE = "type";
     private final static String SUBTYPE = "subtype";
     private final static Optional<String> SUFFIX = Optional.empty();
+
     private final static String PARAMETER_NAME = "parameter123";
     private final static String PARAMETER_VALUE = "value456";
 
+    private final static Map<MediaTypeParameterName<?>, Object> PARAMETERS = parameters(
+        PARAMETER_NAME,
+        PARAMETER_VALUE
+    );
+    
     // tests
 
     @Override
@@ -100,7 +106,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetTypeNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setType(null)
         );
     }
@@ -109,7 +115,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetTypeEmptyFails() {
         assertThrows(
             IllegalArgumentException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setType("")
         );
     }
@@ -118,7 +124,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetTypeInvalidCharacterFails() {
         assertThrows(
             InvalidCharacterException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setType("type/")
         );
     }
@@ -127,30 +133,30 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetTypeInvalidCharacterFails2() {
         assertThrows(
             InvalidCharacterException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setType("type?")
         );
     }
 
     @Test
     public void testSetTypeSame() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         assertSame(mediaType, mediaType.setType(TYPE));
     }
 
     @Test
     public void testSetTypeSameDifferentCase() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         this.checkNotEquals(TYPE, TYPE.toUpperCase());
         assertSame(mediaType, mediaType.setType(TYPE.toUpperCase()));
     }
 
     @Test
     public void testSetTypeDifferent() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         final String type = "different";
         final MediaType different = mediaType.setType(type);
-        this.check(different, type, SUBTYPE, parameters());
+        this.check(different, type, SUBTYPE, PARAMETERS);
     }
 
     // setSubType ......................................................................................................
@@ -159,7 +165,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetSubTypeNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setSubType(null)
         );
     }
@@ -168,7 +174,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetSubTypeEmptyFails() {
         assertThrows(
             IllegalArgumentException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setSubType("")
         );
     }
@@ -177,7 +183,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetSubTypeInvalidCharacterFails() {
         assertThrows(
             InvalidCharacterException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setSubType("type/")
         );
     }
@@ -186,14 +192,14 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetSubTypeInvalidCharacterFails2() {
         assertThrows(
             InvalidCharacterException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setSubType("type?")
         );
     }
 
     @Test
     public void testSetSubTypeSame() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         assertSame(
             mediaType,
             mediaType.setSubType(SUBTYPE)
@@ -202,7 +208,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testSetSubTypeSameDifferentCase() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         this.checkNotEquals(
             SUBTYPE,
             SUBTYPE.toUpperCase()
@@ -218,10 +224,10 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testSetSubTypeDifferent() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         final String subtype = "different";
         final MediaType different = mediaType.setSubType(subtype);
-        this.check(different, TYPE, subtype, parameters());
+        this.check(different, TYPE, subtype, PARAMETERS);
     }
 
     // setSuffix........................................................................................................
@@ -230,7 +236,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testSetSuffixNullFails() {
         assertThrows(
             NullPointerException.class,
-            () -> this.mediaType().setSuffix(null)
+            () -> this.createHeader().setSuffix(null)
         );
     }
 
@@ -388,7 +394,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         this.getMessageAndCheck(
             assertThrows(
                 IllegalArgumentException.class,
-                () -> this.mediaType()
+                () -> this.createHeader()
                     .setParameters(
                         Maps.of(
                             MediaTypeParameterName.Q,
@@ -402,7 +408,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testSetParametersSameDifferentCase() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
 
         final String parameter = PARAMETER_NAME.toUpperCase();
         this.checkNotEquals(parameter, PARAMETER_NAME);
@@ -411,7 +417,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testSetParametersDifferent() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         final Map<MediaTypeParameterName<?>, Object> parameters = MediaType.NO_PARAMETERS;
         final MediaType different = mediaType.setParameters(parameters);
         this.check(different, TYPE, SUBTYPE, parameters);
@@ -419,7 +425,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Test
     public void testSetParametersDifferent2() {
-        final MediaType mediaType = this.mediaType();
+        final MediaType mediaType = this.createHeader();
         final Map<MediaTypeParameterName<?>, Object> parameters = Maps.of(
             MediaTypeParameterName.with("different"),
             "value789"
@@ -482,7 +488,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testSetParametersConstant() {
         final MediaType constant = MediaType.TEXT_PLAIN;
-        final MediaType withParameters = constant.setParameters(this.parameters());
+        final MediaType withParameters = constant.setParameters(this.PARAMETERS);
         this.checkNotEquals(constant, withParameters);
         assertSame(constant, withParameters.setParameters(MediaType.NO_PARAMETERS));
     }
@@ -847,7 +853,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testQParameterPresent() {
         this.qualityFactorAndCheck(
-            this.mediaType()
+            this.createHeader()
                 .setParameters(parameters(
                         MediaTypeParameterName.Q.value(),
                         0.5f
@@ -861,7 +867,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     public void testQParameterPresentInvalidFails() {
         assertThrows(
             IllegalArgumentException.class,
-            () -> this.mediaType()
+            () -> this.createHeader()
                 .setParameters(parameters(
                         MediaTypeParameterName.Q.value(),
                         "XYZ"
@@ -873,7 +879,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testQParameterAbsent() {
         this.qualityFactorAndCheck(
-            this.mediaType(),
+            this.createHeader(),
             MediaType.QUALITY_FACTOR_EMPTY
         );
     }
@@ -1065,15 +1071,15 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testTestSameTypeSubType() {
         this.testTrue(
-            this.mediaType(),
-            this.mediaType()
+            this.createHeader(),
+            this.createHeader()
         );
     }
 
     @Test
     public void testTestDifferentTypeSameSubType() {
         this.testFalse(
-            this.mediaType(),
+            this.createHeader(),
             MediaType.with("different", SUBTYPE)
         );
     }
@@ -1095,7 +1101,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Override
     public MediaType createPredicate() {
-        return this.mediaType();
+        return this.createHeader();
     }
 
     // requireContentType...............................................................................................
@@ -1279,7 +1285,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testToHeaderTextWithParameters() {
         this.textAndCheck(
-            this.mediaType(),
+            this.createHeader(),
             TYPE + "/" + SUBTYPE + "; parameter123=value456"
         );
     }
@@ -1631,7 +1637,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testToStringWithParameters() {
         this.toStringAndCheck(
-            mediaType(),
+            this.createHeader(),
             TYPE + "/" + SUBTYPE + "; parameter123=value456"
         );
     }
@@ -1669,15 +1675,11 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     @Override
     public MediaType createHeaderWithParameters() {
-        return this.mediaType();
-    }
-
-    private MediaType mediaType() {
         return MediaType.withParameters(
             TYPE,
             SUBTYPE,
             SUFFIX,
-            parameters()
+            PARAMETERS
         );
     }
 
@@ -1686,15 +1688,8 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         return MediaTypeParameterName.with("xyz");
     }
 
-    private Map<MediaTypeParameterName<?>, Object> parameters() {
-        return this.parameters(
-            PARAMETER_NAME,
-            PARAMETER_VALUE
-        );
-    }
-
-    private Map<MediaTypeParameterName<?>, Object> parameters(final String name,
-                                                              final Object value) {
+    private static Map<MediaTypeParameterName<?>, Object> parameters(final String name,
+                                                                     final Object value) {
         return Maps.of(
             MediaTypeParameterName.with(name),
             value
