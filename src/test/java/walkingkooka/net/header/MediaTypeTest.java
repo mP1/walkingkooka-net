@@ -1200,10 +1200,10 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         );
     }
 
-    // text.....................................................................................................
+    // HasText..........................................................................................................
 
     @Test
-    public void testToHeaderTextParse() {
+    public void testTextParse() {
         final String text = "type/subtype";
 
         this.textAndCheck(
@@ -1213,7 +1213,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     @Test
-    public void testToHeaderTextParseWithParameters() {
+    public void testTextParseWithParameters() {
         this.textAndCheck(
             MediaType.parse("type/subtype;a=b;c=d"),
             "type/subtype; a=b; c=d"
@@ -1221,7 +1221,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     @Test
-    public void testToHeaderTextParseWithParametersWithQuotes() {
+    public void testTextParseWithParametersWithQuotes() {
         this.textAndCheck(
             MediaType.parse("type/subtype;a=b;c=\"d e\""),
             "type/subtype; a=b; c=\"d e\""
@@ -1229,7 +1229,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     @Test
-    public void testToHeaderText() {
+    public void testText() {
         this.textAndCheck(
             MediaType.with(TYPE, SUBTYPE),
             TYPE + "/" + SUBTYPE
@@ -1237,7 +1237,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     @Test
-    public void testToHeaderTextWithParameters() {
+    public void testTextWithParameters() {
         this.textAndCheck(
             this.createHeader(),
             TYPE + "/" + SUBTYPE + "; parameter123=value456"
@@ -1245,7 +1245,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     @Test
-    public void testToHeaderTextWithParametersRequireQuotesWhitespace() {
+    public void testTextWithParametersRequireQuotesWhitespace() {
         this.textAndCheck(
             MediaType.with(TYPE, SUBTYPE)
                 .setParameters(parameters("a", "b c")
@@ -1255,7 +1255,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     }
 
     @Test
-    public void testToHeaderTextWithParametersRequireQuotesBackslash() {
+    public void testTextWithParametersRequireQuotesBackslash() {
         this.textAndCheck(
             MediaType.with(TYPE, SUBTYPE)
                 .setParameters(parameters("a", "b\\c")
