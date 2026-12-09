@@ -48,41 +48,46 @@ final class EncodingHeaderParser extends HeaderParser {
         super(text);
     }
 
-    @Override void comment() {
+    @Override //
+    void comment() {
         this.failCommentPresent();
     }
 
-    @Override
+    @Override //
     void endOfText() {
     }
 
-    @Override void keyValueSeparator() {
+    @Override //
+    void keyValueSeparator() {
         this.failInvalidCharacter();
     }
 
-    @Override
+    @Override //
     void missingValue() {
         this.failEmptyToken("Encoding");
     }
 
-    @Override
+    @Override //
     void multiValueSeparator() {
         this.failInvalidCharacter();
     }
 
-    @Override
+    @Override //
     void quotedText() {
         this.failInvalidCharacter();
     }
 
-    @Override
+    @Override //
     void slash() {
         this.failInvalidCharacter();
     }
 
-    @Override
+    @Override //
     void token() {
-        this.encoding = this.token(EncodingHeaderParser.RFC2045TOKEN, Encoding::with);
+        this.encoding = this.token(
+            EncodingHeaderParser.RFC2045TOKEN,
+            Encoding::with
+        );
     }
 
     private Encoding encoding;
@@ -92,11 +97,13 @@ final class EncodingHeaderParser extends HeaderParser {
         this.failInvalidCharacter();
     }
 
-    @Override void whitespace() {
+    @Override //
+    void whitespace() {
         this.failInvalidCharacter();
     }
 
-    @Override void wildcard() {
+    @Override //
+    void wildcard() {
         this.failInvalidCharacter();
     }
 }
