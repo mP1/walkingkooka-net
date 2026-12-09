@@ -42,7 +42,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
 
     private final static String TYPE = "type";
     private final static String SUBTYPE = "subtype";
-    private final static Optional<String> SUFFIX = Optional.empty();
+    private final static Optional<String> SUFFIX = Optional.of("SUFFIX999");
 
     private final static String PARAMETER_NAME = "parameter123";
     private final static String PARAMETER_VALUE = "value456";
@@ -166,6 +166,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             different,
             type,
             SUBTYPE,
+            SUFFIX,
             PARAMETERS
         );
     }
@@ -242,6 +243,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             different,
             TYPE,
             subtype,
+            SUFFIX,
             PARAMETERS
         );
     }
@@ -436,7 +438,13 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
         final MediaType mediaType = this.createHeader();
         final Map<MediaTypeParameterName<?>, Object> parameters = MediaType.NO_PARAMETERS;
         final MediaType different = mediaType.setParameters(parameters);
-        this.typeSubTypeSuffixAndParametersCheck(different, TYPE, SUBTYPE, parameters);
+        this.typeSubTypeSuffixAndParametersCheck(
+            different,
+            TYPE,
+            SUBTYPE,
+            SUFFIX,
+            parameters
+        );
     }
 
     @Test
@@ -451,6 +459,7 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
             different,
             TYPE,
             SUBTYPE,
+            SUFFIX,
             parameters
         );
     }
@@ -1293,7 +1302,12 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testTextWithParameters() {
         this.textAndCheck(
-            this.createHeader(),
+            MediaType.withParameters(
+                TYPE,
+                SUBTYPE,
+                MediaType.NO_SUFFIX,
+                PARAMETERS
+            ),
             TYPE + "/" + SUBTYPE + "; parameter123=value456"
         );
     }
@@ -1315,6 +1329,19 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
                 .setParameters(parameters("a", "b\\c")
                 ),
             "type/subtype; a=\"b\\\\c\""
+        );
+    }
+
+    @Test
+    public void testTextWithSuffixAndParameters() {
+        this.textAndCheck(
+            MediaType.withParameters(
+                TYPE,
+                SUBTYPE,
+                SUFFIX,
+                PARAMETERS
+            ),
+            TYPE + "/" + SUBTYPE + "+SUFFIX999; parameter123=value456"
         );
     }
 
@@ -1681,7 +1708,12 @@ final public class MediaTypeTest extends HeaderWithParametersTestCase<MediaType,
     @Test
     public void testToStringWithParameters() {
         this.toStringAndCheck(
-            this.createHeader(),
+            MediaType.withParameters(
+                TYPE,
+                SUBTYPE,
+                MediaType.NO_SUFFIX,
+                PARAMETERS
+            ),
             TYPE + "/" + SUBTYPE + "; parameter123=value456"
         );
     }
