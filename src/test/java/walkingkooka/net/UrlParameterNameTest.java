@@ -24,6 +24,7 @@ import walkingkooka.collect.map.Maps;
 import walkingkooka.naming.NameTesting;
 import walkingkooka.net.http.server.FakeHttpRequest;
 import walkingkooka.net.http.server.HttpRequestAttribute;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.CaseSensitivity;
 
 import java.math.BigDecimal;
@@ -34,7 +35,8 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class UrlParameterNameTest implements NameTesting<UrlParameterName, UrlParameterName> {
+public final class UrlParameterNameTest implements NameTesting<UrlParameterName, UrlParameterName>,
+    ThrowableTesting {
 
     @Override
     public void testEmptyFails() {
@@ -101,20 +103,24 @@ public final class UrlParameterNameTest implements NameTesting<UrlParameterName,
 
     @Test
     public void testFirstParameterValueOrFailMissing() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> this.createObject().firstParameterValueOrFail(Maps.empty())
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createObject().firstParameterValueOrFail(Maps.empty())
+            ),
+            "Missing query parameter \"param-1\""
         );
-        this.checkEquals("Missing query parameter \"param-1\"", thrown.getMessage(), "message");
     }
 
     @Test
     public void testFirstParameterValueOrFailMissing2() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> this.createObject().firstParameterValueOrFail(Maps.of(UrlParameterName.with("different"), Lists.of("1a", "2b")))
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createObject().firstParameterValueOrFail(Maps.of(UrlParameterName.with("different"), Lists.of("1a", "2b")))
+            ),
+            "Missing query parameter \"param-1\""
         );
-        this.checkEquals("Missing query parameter \"param-1\"", thrown.getMessage(), "message");
     }
 
     @Test
@@ -237,14 +243,12 @@ public final class UrlParameterNameTest implements NameTesting<UrlParameterName,
                                       final Map<HttpRequestAttribute<?>, ?> parameters,
                                       final Function<String, ?> converter,
                                       final IllegalArgumentException thrown) {
-        final Throwable throwable = assertThrows(
-            thrown.getClass(),
-            () -> parameter.parameterValueOrFail(parameters, converter)
-        );
-
-        this.checkEquals(
-            thrown.getMessage(),
-            throwable.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                thrown.getClass(),
+                () -> parameter.parameterValueOrFail(parameters, converter)
+            ),
+            thrown.getMessage()
         );
     }
 
