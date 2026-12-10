@@ -133,28 +133,18 @@ final public class EmailAddressTest implements PublicClassTesting<EmailAddress>,
     }
 
     @Test
-    public void testParseMissingUser() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> EmailAddress.parse("@example.com")
-        );
-
-        this.checkEquals(
-            "Email missing user",
-            thrown.getMessage()
+    public void testParseMissingUserFails() {
+        this.parseStringFails2(
+            "@example.com",
+            "Email missing user"
         );
     }
 
     @Test
-    public void testParseMissingHost() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> EmailAddress.parse("user@")
-        );
-
-        this.checkEquals(
-            "Email missing host",
-            thrown.getMessage()
+    public void testParseMissingHostFails() {
+        this.parseStringFails2(
+            "user@",
+            "Email missing host"
         );
     }
 
