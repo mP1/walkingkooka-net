@@ -21,6 +21,7 @@ import walkingkooka.HasValue;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.list.PipeStringList;
+import walkingkooka.collect.list.SemiColonStringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasQualityFactor;
@@ -141,6 +142,8 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
     public final static MediaType TEXT_HTML = registerConstant("text/html");
 
     public final static MediaType TEXT_PIPE = registerConstant(PipeStringList.MEDIA_TYPE);
+
+    public final static MediaType TEXT_SEMI_COLON_LIST = registerConstant(SemiColonStringList.MEDIA_TYPE);
 
     /**
      * Holds a {@link MediaType} for TAB separated values.
