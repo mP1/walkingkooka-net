@@ -20,6 +20,7 @@ package walkingkooka.net.header;
 import walkingkooka.HasValue;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.PipeStringList;
 import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasQualityFactor;
@@ -138,6 +139,8 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * Holds a {@link MediaType} for HTML text/html
      */
     public final static MediaType TEXT_HTML = registerConstant("text/html");
+
+    public final static MediaType TEXT_PIPE = registerConstant(PipeStringList.MEDIA_TYPE);
 
     /**
      * Holds a {@link MediaType} for TAB separated values.
