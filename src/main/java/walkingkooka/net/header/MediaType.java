@@ -20,6 +20,7 @@ package walkingkooka.net.header;
 import walkingkooka.HasValue;
 import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
+import walkingkooka.collect.list.TsvStringList;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasQualityFactor;
 import walkingkooka.props.Properties;
@@ -151,7 +152,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * tabular data. For example, a TSV file might be used to transfer information from a database to a spreadsheet.
      * </pre>
      */
-    public final static MediaType TEXT_TSV = registerConstant("text/tab-separated-values");
+    public final static MediaType TEXT_TSV = registerConstant(TsvStringList.MEDIA_TYPE);
 
     /**
      * Holds a {@link MediaType} for XML text/xml
