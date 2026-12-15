@@ -151,7 +151,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * tabular data. For example, a TSV file might be used to transfer information from a database to a spreadsheet.
      * </pre>
      */
-    public final static MediaType TEXT_TAB_SEPARATED_VALUES = registerConstant("text/tab-separated-values");
+    public final static MediaType TEXT_TSV = registerConstant("text/tab-separated-values");
 
     /**
      * Holds a {@link MediaType} for XML text/xml
