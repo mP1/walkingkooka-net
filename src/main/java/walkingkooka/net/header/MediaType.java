@@ -18,6 +18,7 @@
 package walkingkooka.net.header;
 
 import walkingkooka.HasValue;
+import walkingkooka.collect.list.CsvStringList;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.collect.map.Maps;
 import walkingkooka.net.HasQualityFactor;
@@ -116,7 +117,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
      * defines the MIME type text/csv for the handling of text-based fields. Among its requirements:
      * </pre>
      */
-    public final static MediaType TEXT_CSV = registerConstant("text/csv");
+    public final static MediaType TEXT_CSV = registerConstant(CsvStringList.MEDIA_TYPE);
 
     /**
      * An unofficial media type for *.ENV files.
