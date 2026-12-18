@@ -143,7 +143,7 @@ final public class MediaType extends HeaderWithValueAndParameters<MediaType, Med
 
     public final static MediaType TEXT_PIPE_STRING_LIST = registerConstant(PipeStringList.MEDIA_TYPE);
 
-    public final static MediaType TEXT_SEMI_COLON_LIST = registerConstant(SemiColonStringList.MEDIA_TYPE);
+    public final static MediaType TEXT_SEMI_COLON_STRING_LIST = registerConstant(SemiColonStringList.MEDIA_TYPE);
 
     /**
      * Holds a {@link MediaType} for TAB separated values.
