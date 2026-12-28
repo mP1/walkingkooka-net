@@ -225,7 +225,11 @@ abstract class HeaderParserWithParameters<V extends HeaderWithParameters<N>,
      */
     private void addParameterText(final String text) {
         this.addParameterValue(
-            this.parameterName.parseValue(text)
+            this.parseTokenText(
+                text,
+                this.parameterName::parseValue,
+                this.position - text.length()
+            )
         );
     }
 
