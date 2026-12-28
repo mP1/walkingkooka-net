@@ -19,12 +19,15 @@ package walkingkooka.net.header;
 
 import org.junit.jupiter.api.Test;
 import walkingkooka.EmptyTextException;
+import walkingkooka.InvalidCharacterException;
 import walkingkooka.collect.map.Maps;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.Map;
 import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ContentDispositionHeaderParserTest extends HeaderParserWithParametersTestCase<ContentDispositionHeaderParser,
     ContentDisposition> {
@@ -416,8 +419,19 @@ public final class ContentDispositionHeaderParserTest extends HeaderParserWithPa
     public void testCreationDateInvalidFails() {
         this.parseStringInvalidCharacterFails(
             "V; creation-date=123",
-            0
+            '1'
         );
+    }
+
+    @Test
+    public void testCreationDateInvalidAfterFilenameFails() {
+        final String text = "attachment; filename=\"file.txt\"; creation-date= 123; size=4";
+        final InvalidCharacterException thrown = assertThrows(
+            InvalidCharacterException.class,
+            () -> this.parseString(text)
+        );
+        this.checkEquals(text, thrown.text());
+        this.checkEquals(text.indexOf('1'), thrown.position());
     }
 
     @Test
@@ -462,6 +476,22 @@ public final class ContentDispositionHeaderParserTest extends HeaderParserWithPa
     // parse filename star............................................................................................
 
     @Test
+    public void testFilenameStarQuotedFails() {
+        this.parseStringInvalidCharacterFails(
+            "attachment; filename*=\"UTF-8'en'abc\"",
+            '"'
+        );
+    }
+
+    @Test
+    public void testFilenameStarInvalidSeparatorFails() {
+        this.parseStringInvalidCharacterFails(
+            "attachment; filename*=UTF-8.en'abc",
+            '.'
+        );
+    }
+
+    @Test
     public void testFilenameStar() {
         this.parseStringAndCheck("attachment; filename*=UTF-8'en'abc%20123.txt",
             "attachment",
@@ -478,7 +508,7 @@ public final class ContentDispositionHeaderParserTest extends HeaderParserWithPa
     public void testModificationDateInvalidFails() {
         this.parseStringInvalidCharacterFails(
             "V; modification-date=123",
-            0
+            '1'
         );
     }
 
@@ -496,7 +526,7 @@ public final class ContentDispositionHeaderParserTest extends HeaderParserWithPa
     public void testReadDateInvalidFails() {
         this.parseStringInvalidCharacterFails(
             "V; read-date=123",
-            0
+            '1'
         );
     }
 

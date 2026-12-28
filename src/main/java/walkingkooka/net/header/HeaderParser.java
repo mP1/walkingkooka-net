@@ -142,7 +142,7 @@ abstract class HeaderParser {
         return tokenText.isEmpty() ?
             Optional.empty() :
             Optional.of(
-                this.token0(
+                this.parseTokenText(
                     tokenText,
                     factory,
                     start
@@ -192,12 +192,15 @@ abstract class HeaderParser {
             }
         }
 
-        return this.token0(tokenText, factory, start);
+        return this.parseTokenText(tokenText, factory, start);
     }
 
-    private <T> T token0(final String tokenText,
-                         final Function<String, T> factory,
-                         final int start) {
+    /**
+     * Report invalid characters relative to the whole header, including errors from nested parsers.
+     */
+    final <T> T parseTokenText(final String tokenText,
+                               final Function<String, T> factory,
+                               final int start) {
         try {
             return factory.apply(tokenText);
         } catch (final InvalidCharacterException cause) {
