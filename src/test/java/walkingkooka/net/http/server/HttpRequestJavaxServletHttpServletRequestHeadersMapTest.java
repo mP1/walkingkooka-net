@@ -29,8 +29,8 @@ import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 
-public final class HttpServletRequestHttpRequestHeadersMapTest extends HttpServletRequestTestCase<HttpServletRequestHttpRequestHeadersMap>
-    implements MapTesting2<HttpServletRequestHttpRequestHeadersMap, HttpHeaderName<?>, List<?>> {
+public final class HttpRequestJavaxServletHttpServletRequestHeadersMapTest extends HttpServletRequestTestCase<HttpRequestJavaxServletHttpServletRequestHeadersMap>
+    implements MapTesting2<HttpRequestJavaxServletHttpServletRequestHeadersMap, HttpHeaderName<?>, List<?>> {
 
     private final static HttpHeaderName<?> HEADER1 = HttpHeaderName.CONTENT_LENGTH;
     private final static Object VALUE1 = 111L;
@@ -70,7 +70,7 @@ public final class HttpServletRequestHttpRequestHeadersMapTest extends HttpServl
 
     @Test
     public void testGetOrDefault() {
-        final HttpServletRequestHttpRequestHeadersMap map = this.createMap();
+        final HttpRequestJavaxServletHttpServletRequestHeadersMap map = this.createMap();
         this.checkEquals(list(VALUE1),
             map.getOrDefault(HEADER1, list("wrong")),
             "getOrDefault returned wrong value " + map);
@@ -78,7 +78,7 @@ public final class HttpServletRequestHttpRequestHeadersMapTest extends HttpServl
 
     @Test
     public void testGetOrDefaultKeyAbsent() {
-        final HttpServletRequestHttpRequestHeadersMap map = this.createMap();
+        final HttpRequestJavaxServletHttpServletRequestHeadersMap map = this.createMap();
         final List<ETag> etag = list(ETagValidator.STRONG.setValue("default-value-etag"));
 
         this.checkEquals(etag,
@@ -88,7 +88,7 @@ public final class HttpServletRequestHttpRequestHeadersMapTest extends HttpServl
 
     @Test
     public void testKeySet() {
-        final HttpServletRequestHttpRequestHeadersMap map = this.createMap();
+        final HttpRequestJavaxServletHttpServletRequestHeadersMap map = this.createMap();
         this.checkEquals(Lists.of(HEADER1, HEADER2), new ArrayList<>(map.keySet()));
     }
 
@@ -98,8 +98,8 @@ public final class HttpServletRequestHttpRequestHeadersMapTest extends HttpServl
     }
 
     @Override
-    public HttpServletRequestHttpRequestHeadersMap createMap() {
-        return HttpServletRequestHttpRequestHeadersMap.with(this.request());
+    public HttpRequestJavaxServletHttpServletRequestHeadersMap createMap() {
+        return HttpRequestJavaxServletHttpServletRequestHeadersMap.with(this.request());
     }
 
     private HttpServletRequest request() {
@@ -135,7 +135,7 @@ public final class HttpServletRequestHttpRequestHeadersMapTest extends HttpServl
     }
 
     @Override
-    public Class<HttpServletRequestHttpRequestHeadersMap> type() {
-        return HttpServletRequestHttpRequestHeadersMap.class;
+    public Class<HttpRequestJavaxServletHttpServletRequestHeadersMap> type() {
+        return HttpRequestJavaxServletHttpServletRequestHeadersMap.class;
     }
 }

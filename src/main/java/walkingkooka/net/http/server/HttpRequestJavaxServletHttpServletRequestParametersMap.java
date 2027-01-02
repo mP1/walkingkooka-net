@@ -30,17 +30,17 @@ import java.util.Set;
 /**
  * A readonly parameter map view of the parameters from a {@link javax.servlet.http.HttpServletRequest}.
  */
-final class HttpServletRequestHttpRequestParametersMap extends AbstractMap<HttpRequestParameterName, List<String>> {
+final class HttpRequestJavaxServletHttpServletRequestParametersMap extends AbstractMap<HttpRequestParameterName, List<String>> {
 
     static {
-        Maps.registerImmutableType(HttpServletRequestHttpRequestParametersMap.class);
+        Maps.registerImmutableType(HttpRequestJavaxServletHttpServletRequestParametersMap.class);
     }
 
-    static HttpServletRequestHttpRequestParametersMap with(final Map<String, String[]> parameters) {
-        return new HttpServletRequestHttpRequestParametersMap(parameters);
+    static HttpRequestJavaxServletHttpServletRequestParametersMap with(final Map<String, String[]> parameters) {
+        return new HttpRequestJavaxServletHttpServletRequestParametersMap(parameters);
     }
 
-    private HttpServletRequestHttpRequestParametersMap(final Map<String, String[]> parameters) {
+    private HttpRequestJavaxServletHttpServletRequestParametersMap(final Map<String, String[]> parameters) {
         super();
         this.parameters = parameters;
     }
@@ -58,12 +58,12 @@ final class HttpServletRequestHttpRequestParametersMap extends AbstractMap<HttpR
     @Override
     public Set<Entry<HttpRequestParameterName, List<String>>> entrySet() {
         if (null == this.entrySet) {
-            this.entrySet = HttpServletRequestHttpRequestParametersMapEntrySet.with(this.parameters.entrySet());
+            this.entrySet = HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet.with(this.parameters.entrySet());
         }
         return this.entrySet;
     }
 
-    private HttpServletRequestHttpRequestParametersMapEntrySet entrySet;
+    private HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet entrySet;
 
     @Override
     public List<String> get(final Object key) {

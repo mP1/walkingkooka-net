@@ -30,17 +30,17 @@ import java.util.Set;
 /**
  * A read only parameter map view of the request from a {@link javax.servlet.http.HttpServletRequest}.
  */
-final class HttpServletRequestHttpRequestHeadersMap extends AbstractMap<HttpHeaderName<?>, List<?>> {
+final class HttpRequestJavaxServletHttpServletRequestHeadersMap extends AbstractMap<HttpHeaderName<?>, List<?>> {
 
     static {
-        Maps.registerImmutableType(HttpServletRequestHttpRequestHeadersMap.class);
+        Maps.registerImmutableType(HttpRequestJavaxServletHttpServletRequestHeadersMap.class);
     }
 
-    static HttpServletRequestHttpRequestHeadersMap with(final HttpServletRequest request) {
-        return new HttpServletRequestHttpRequestHeadersMap(request);
+    static HttpRequestJavaxServletHttpServletRequestHeadersMap with(final HttpServletRequest request) {
+        return new HttpRequestJavaxServletHttpServletRequestHeadersMap(request);
     }
 
-    private HttpServletRequestHttpRequestHeadersMap(final HttpServletRequest request) {
+    private HttpRequestJavaxServletHttpServletRequestHeadersMap(final HttpServletRequest request) {
         super();
         this.request = request;
     }
@@ -58,12 +58,12 @@ final class HttpServletRequestHttpRequestHeadersMap extends AbstractMap<HttpHead
     @Override
     public Set<Entry<HttpHeaderName<?>, List<?>>> entrySet() {
         if (null == this.entrySet) {
-            this.entrySet = HttpServletRequestHttpRequestHeadersMapEntrySet.with(this.request);
+            this.entrySet = HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet.with(this.request);
         }
         return this.entrySet;
     }
 
-    private HttpServletRequestHttpRequestHeadersMapEntrySet entrySet;
+    private HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet entrySet;
 
     @Override
     public List<?> get(final Object key) {
@@ -84,7 +84,7 @@ final class HttpServletRequestHttpRequestHeadersMap extends AbstractMap<HttpHead
                                             final List<?> defaultValue) {
         final Enumeration<String> values = this.request.getHeaders(header.value());
         return null != values ?
-            HttpServletRequestHttpRequest.toList(header, values) :
+            HttpRequestJavaxServletHttpServletRequest.toList(header, values) :
             defaultValue;
     }
 

@@ -28,8 +28,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-public final class HttpServletRequestHttpRequestHeadersMapEntrySetTest extends HttpServletRequestTestCase<HttpServletRequestHttpRequestHeadersMapEntrySet>
-    implements SetTesting2<HttpServletRequestHttpRequestHeadersMapEntrySet, Entry<HttpHeaderName<?>, List<?>>> {
+public final class HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySetTest extends HttpServletRequestTestCase<HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet>
+    implements SetTesting2<HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet, Entry<HttpHeaderName<?>, List<?>>> {
 
     private final static HttpHeaderName<?> HEADER1 = HttpHeaderName.CONTENT_LENGTH;
     private final static Object VALUE1 = 111L;
@@ -48,7 +48,7 @@ public final class HttpServletRequestHttpRequestHeadersMapEntrySetTest extends H
         final Map<HttpHeaderName<?>, List<?>> entries = Maps.ordered();
 
         final HttpServletRequest request = this.request();
-        for (final Entry<HttpHeaderName<?>, List<?>> e : HttpServletRequestHttpRequestHeadersMapEntrySet.with(request)) {
+        for (final Entry<HttpHeaderName<?>, List<?>> e : HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet.with(request)) {
             entries.put(e.getKey(), e.getValue());
         }
 
@@ -67,8 +67,8 @@ public final class HttpServletRequestHttpRequestHeadersMapEntrySetTest extends H
     }
 
     @Override
-    public HttpServletRequestHttpRequestHeadersMapEntrySet createSet() {
-        return HttpServletRequestHttpRequestHeadersMapEntrySet.with(this.request());
+    public HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet createSet() {
+        return HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet.with(this.request());
     }
 
     private HttpServletRequest request() {
@@ -94,7 +94,7 @@ public final class HttpServletRequestHttpRequestHeadersMapEntrySetTest extends H
     }
 
     @Override
-    public Class<HttpServletRequestHttpRequestHeadersMapEntrySet> type() {
-        return HttpServletRequestHttpRequestHeadersMapEntrySet.class;
+    public Class<HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet> type() {
+        return HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet.class;
     }
 }

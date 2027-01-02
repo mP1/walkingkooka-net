@@ -31,6 +31,7 @@ import walkingkooka.net.http.HttpTransport;
 import javax.servlet.ReadListener;
 import javax.servlet.ServletInputStream;
 import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -42,8 +43,8 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class HttpServletRequestHttpRequestTest extends HttpServletRequestTestCase<HttpServletRequestHttpRequest>
-    implements HttpRequestTesting<HttpServletRequestHttpRequest>,
+public final class HttpRequestJavaxServletHttpServletRequestTest extends HttpServletRequestTestCase<HttpRequestJavaxServletHttpServletRequest>
+    implements HttpRequestTesting<HttpRequestJavaxServletHttpServletRequest>,
     HasValueTesting {
 
     private final static HttpProtocolVersion PROTOCOL_VERSION = HttpProtocolVersion.VERSION_1_1;
@@ -70,7 +71,7 @@ public final class HttpServletRequestHttpRequestTest extends HttpServletRequestT
 
     @Test
     public void testWithNullHttpServletRequestFails() {
-        assertThrows(NullPointerException.class, () -> HttpServletRequestHttpRequest.with(null));
+        assertThrows(NullPointerException.class, () -> HttpRequestJavaxServletHttpServletRequest.with(null));
     }
 
     @Test
@@ -135,7 +136,7 @@ public final class HttpServletRequestHttpRequestTest extends HttpServletRequestT
 
         this.checkEquals(
             text,
-            HttpServletRequestHttpRequest.with(
+            HttpRequestJavaxServletHttpServletRequest.with(
                 new FakeHttpServletRequest() {
 
                     @Override
@@ -214,14 +215,14 @@ public final class HttpServletRequestHttpRequestTest extends HttpServletRequestT
     }
 
     @Override
-    public HttpServletRequestHttpRequest createRequest() {
+    public HttpRequestJavaxServletHttpServletRequest createRequest() {
         return this.createRequest(URL);
     }
 
-    private HttpServletRequestHttpRequest createRequest(final String url) {
+    private HttpRequestJavaxServletHttpServletRequest createRequest(final String url) {
         final int queryStringStart = url.indexOf('?');
 
-        return HttpServletRequestHttpRequest.with(new FakeHttpServletRequest() {
+        return HttpRequestJavaxServletHttpServletRequest.with(new FakeHttpServletRequest() {
 
             @Override
             public boolean isSecure() {
@@ -323,7 +324,18 @@ public final class HttpServletRequestHttpRequestTest extends HttpServletRequestT
     }
 
     @Override
-    public Class<HttpServletRequestHttpRequest> type() {
-        return HttpServletRequestHttpRequest.class;
+    public Class<HttpRequestJavaxServletHttpServletRequest> type() {
+        return HttpRequestJavaxServletHttpServletRequest.class;
     }
+
+    @Override
+    public String typeNamePrefix() {
+        return HttpRequest.class.getSimpleName();
+    }
+
+    @Override
+    public String typeNameSuffix() {
+        return HttpServletRequest.class.getSimpleName();
+    }
+
 }

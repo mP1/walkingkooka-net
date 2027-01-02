@@ -24,8 +24,8 @@ import walkingkooka.collect.map.Maps;
 
 import java.util.List;
 
-public final class HttpServletRequestHttpRequestParametersMapTest extends HttpServletRequestTestCase<HttpServletRequestHttpRequestParametersMap>
-    implements MapTesting2<HttpServletRequestHttpRequestParametersMap, HttpRequestParameterName, List<String>> {
+public final class HttpRequestJavaxServletHttpServletRequestParametersMapTest extends HttpServletRequestTestCase<HttpRequestJavaxServletHttpServletRequestParametersMap>
+    implements MapTesting2<HttpRequestJavaxServletHttpServletRequestParametersMap, HttpRequestParameterName, List<String>> {
 
     private final static String KEY1 = "parameter1";
     private final static String VALUE1A = "value1a";
@@ -91,7 +91,7 @@ public final class HttpServletRequestHttpRequestParametersMapTest extends HttpSe
     private void getDefaultAndCheck(final Object key,
                                     final List<String> defaultValue,
                                     final Object value) {
-        final HttpServletRequestHttpRequestParametersMap map = this.createMap();
+        final HttpRequestJavaxServletHttpServletRequestParametersMap map = this.createMap();
         this.checkEquals(value,
             map.getOrDefault(key, defaultValue),
             () -> "get " + key + " with default " + defaultValue + " from " + map);
@@ -104,7 +104,7 @@ public final class HttpServletRequestHttpRequestParametersMapTest extends HttpSe
 
     @Test
     public void testToStringEmpty() {
-        this.toStringAndCheck(HttpServletRequestHttpRequestParametersMap.with(Maps.empty()), "{}");
+        this.toStringAndCheck(HttpRequestJavaxServletHttpServletRequestParametersMap.with(Maps.empty()), "{}");
     }
 
     @Test
@@ -113,8 +113,8 @@ public final class HttpServletRequestHttpRequestParametersMapTest extends HttpSe
     }
 
     @Override
-    public HttpServletRequestHttpRequestParametersMap createMap() {
-        return HttpServletRequestHttpRequestParametersMap.with(Maps.of(KEY1, array(VALUE1A, VALUE1B), KEY2, array(VALUE2)));
+    public HttpRequestJavaxServletHttpServletRequestParametersMap createMap() {
+        return HttpRequestJavaxServletHttpServletRequestParametersMap.with(Maps.of(KEY1, array(VALUE1A, VALUE1B), KEY2, array(VALUE2)));
     }
 
     private static String[] array(final String... values) {
@@ -122,7 +122,7 @@ public final class HttpServletRequestHttpRequestParametersMapTest extends HttpSe
     }
 
     @Override
-    public Class<HttpServletRequestHttpRequestParametersMap> type() {
-        return HttpServletRequestHttpRequestParametersMap.class;
+    public Class<HttpRequestJavaxServletHttpServletRequestParametersMap> type() {
+        return HttpRequestJavaxServletHttpServletRequestParametersMap.class;
     }
 }

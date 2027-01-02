@@ -33,21 +33,21 @@ import java.util.Set;
 /**
  * The {@link Set} view of all entries in a parameters {@link Map}.
  */
-final class HttpServletRequestHttpRequestParametersMapEntrySet extends AbstractSet<Entry<HttpRequestParameterName, List<String>>>
-    implements ImmutableSetDefaults<HttpServletRequestHttpRequestParametersMapEntrySet, Entry<HttpRequestParameterName, List<String>>> {
+final class HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet extends AbstractSet<Entry<HttpRequestParameterName, List<String>>>
+    implements ImmutableSetDefaults<HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet, Entry<HttpRequestParameterName, List<String>>> {
 
-    static HttpServletRequestHttpRequestParametersMapEntrySet with(final Set<Entry<String, String[]>> parameters) {
-        return new HttpServletRequestHttpRequestParametersMapEntrySet(parameters);
+    static HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet with(final Set<Entry<String, String[]>> parameters) {
+        return new HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet(parameters);
     }
 
-    private HttpServletRequestHttpRequestParametersMapEntrySet(final Set<Entry<String, String[]>> parameters) {
+    private HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet(final Set<Entry<String, String[]>> parameters) {
         super();
         this.parameters = parameters;
     }
 
     @Override
     public Iterator<Entry<HttpRequestParameterName, List<String>>> iterator() {
-        return Iterators.mapping(this.parameters.iterator(), HttpServletRequestHttpRequestParametersMapEntrySet::mapper);
+        return Iterators.mapping(this.parameters.iterator(), HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet::mapper);
     }
 
     private static Entry<HttpRequestParameterName, List<String>> mapper(final Entry<String, String[]> entry) {
@@ -74,7 +74,7 @@ final class HttpServletRequestHttpRequestParametersMapEntrySet extends AbstractS
     }
 
     @Override
-    public HttpServletRequestHttpRequestParametersMapEntrySet setElements(final Collection<Entry<HttpRequestParameterName, List<String>>> elements) {
+    public HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet setElements(final Collection<Entry<HttpRequestParameterName, List<String>>> elements) {
         throw new UnsupportedOperationException();
     }
 
