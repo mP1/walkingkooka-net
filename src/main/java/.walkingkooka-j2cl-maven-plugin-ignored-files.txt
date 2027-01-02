@@ -25,9 +25,9 @@
 **/RequiredHeadersHttpResponse*
 
 #
-# HttpServlet is not translatable.
+# HttpRequestJavaxServlet* is not translatable.
 #
-**/HttpServlet*
+**/HttpRequestJavaxServlet*
 
 #
 # WebFile
