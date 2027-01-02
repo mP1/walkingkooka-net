@@ -53,7 +53,9 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
         super();
         this.request = request;
         this.headers = HttpServletRequestHttpRequestHeadersMap.with(request);
-        this.parameters = HttpServletRequestHttpRequestParametersMap.with(request.getParameterMap());
+        this.parameters = HttpServletRequestHttpRequestParametersMap.with(
+            request.getParameterMap()
+        );
     }
 
     @Override
@@ -66,7 +68,9 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
     @Override
     public HttpMethod method() {
         if (null == this.method) {
-            this.method = HttpMethod.with(this.request.getMethod());
+            this.method = HttpMethod.with(
+                this.request.getMethod()
+            );
         }
         return this.method;
     }
@@ -95,7 +99,9 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
 
     @Override
     public HttpProtocolVersion protocolVersion() {
-        return HttpProtocolVersion.with(this.request.getProtocol());
+        return HttpProtocolVersion.with(
+            this.request.getProtocol()
+        );
     }
 
     /**
@@ -121,13 +127,20 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
                         if (-1 == count) {
                             break;
                         }
-                        bytes.write(buffer, 0, count);
+                        bytes.write(
+                            buffer,
+                            0,
+                            count
+                        );
                     }
 
                     this.body = bytes.toByteArray();
                 }
             } catch (final IOException cause) {
-                throw new HttpServerException(cause.getMessage(), cause);
+                throw new HttpServerException(
+                    cause.getMessage(),
+                    cause
+                );
             }
         }
         return this.body.clone();
@@ -144,7 +157,8 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
 
     @Override
     public List<String> parameterValues(final HttpRequestParameterName parameterName) {
-        return this.parameters().get(parameterName);
+        return this.parameters()
+            .get(parameterName);
     }
 
     private final HttpServletRequest request;
@@ -164,7 +178,9 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
         b.value(this.transport());
         b.append(eol);
 
-        b.value(this.method()).value(this.url()).value(this.protocolVersion());
+        b.value(this.method())
+            .value(this.url())
+            .value(this.protocolVersion());
         b.append(eol);
 
         b.valueSeparator(eol);
