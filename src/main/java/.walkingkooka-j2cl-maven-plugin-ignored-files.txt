@@ -28,6 +28,7 @@
 # HttpRequestJavaxServlet* is not translatable.
 #
 **/HttpRequestJavaxServlet*
+**/HttpRequestJakartaServlet*
 
 #
 # WebFile
