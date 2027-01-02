@@ -37,14 +37,14 @@ import java.util.Set;
 /**
  * The {@link Set} view of all entries in a headers from a request.
  */
-final class HttpServletRequestHttpRequestHeadersMapEntrySet extends AbstractSet<Entry<HttpHeaderName<?>, List<?>>>
-    implements ImmutableSetDefaults<HttpServletRequestHttpRequestHeadersMapEntrySet, Entry<HttpHeaderName<?>, List<?>>> {
+final class HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet extends AbstractSet<Entry<HttpHeaderName<?>, List<?>>>
+    implements ImmutableSetDefaults<HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet, Entry<HttpHeaderName<?>, List<?>>> {
 
-    static HttpServletRequestHttpRequestHeadersMapEntrySet with(final HttpServletRequest request) {
-        return new HttpServletRequestHttpRequestHeadersMapEntrySet(request);
+    static HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet with(final HttpServletRequest request) {
+        return new HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet(request);
     }
 
-    private HttpServletRequestHttpRequestHeadersMapEntrySet(final HttpServletRequest request) {
+    private HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet(final HttpServletRequest request) {
         super();
         this.request = request;
     }
@@ -101,7 +101,7 @@ final class HttpServletRequestHttpRequestHeadersMapEntrySet extends AbstractSet<
     }
 
     @Override
-    public HttpServletRequestHttpRequestHeadersMapEntrySet setElements(final Collection<Entry<HttpHeaderName<?>, List<?>>> elements) {
+    public HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySet setElements(final Collection<Entry<HttpHeaderName<?>, List<?>>> elements) {
         throw new UnsupportedOperationException();
     }
 

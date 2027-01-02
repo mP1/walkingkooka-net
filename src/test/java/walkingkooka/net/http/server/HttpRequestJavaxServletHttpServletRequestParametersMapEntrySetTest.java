@@ -27,8 +27,8 @@ import java.util.List;
 import java.util.Map.Entry;
 import java.util.Set;
 
-public final class HttpServletRequestHttpRequestParametersMapEntrySetTest extends HttpServletRequestTestCase<HttpServletRequestHttpRequestParametersMapEntrySet>
-    implements SetTesting2<HttpServletRequestHttpRequestParametersMapEntrySet, Entry<HttpRequestParameterName, List<String>>> {
+public final class HttpRequestJavaxServletHttpServletRequestParametersMapEntrySetTest extends HttpServletRequestTestCase<HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet>
+    implements SetTesting2<HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet, Entry<HttpRequestParameterName, List<String>>> {
 
     private final static String KEY1 = "parameter1";
     private final static String VALUE1A = "value1a";
@@ -68,12 +68,12 @@ public final class HttpServletRequestHttpRequestParametersMapEntrySetTest extend
     }
 
     @Override
-    public HttpServletRequestHttpRequestParametersMapEntrySet createSet() {
+    public HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet createSet() {
         final Set<Entry<String, String[]>> parameters = Sets.ordered();
         parameters.add(this.entry(KEY1, VALUE1A, VALUE1B));
         parameters.add(this.entry(KEY2, VALUE2));
 
-        return HttpServletRequestHttpRequestParametersMapEntrySet.with(parameters);
+        return HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet.with(parameters);
     }
 
     private Entry<String, String[]> entry(final String key, final String... values) {
@@ -86,7 +86,7 @@ public final class HttpServletRequestHttpRequestParametersMapEntrySetTest extend
     }
 
     @Override
-    public Class<HttpServletRequestHttpRequestParametersMapEntrySet> type() {
-        return HttpServletRequestHttpRequestParametersMapEntrySet.class;
+    public Class<HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet> type() {
+        return HttpRequestJavaxServletHttpServletRequestParametersMapEntrySet.class;
     }
 }

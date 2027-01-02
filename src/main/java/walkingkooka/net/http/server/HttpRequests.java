@@ -96,11 +96,11 @@ public final class HttpRequests implements PublicStaticHelper {
     }
 
     /**
-     * {@see HttpServletRequestHttpRequest}
+     * {@see HttpRequestJavaxServletHttpServletRequest}
      */
     @GwtIncompatible
     public static HttpRequest httpServletRequest(final HttpServletRequest request) {
-        return HttpServletRequestHttpRequest.with(request);
+        return HttpRequestJavaxServletHttpServletRequest.with(request);
     }
 
     /**

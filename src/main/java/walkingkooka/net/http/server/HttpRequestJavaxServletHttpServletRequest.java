@@ -41,19 +41,19 @@ import java.util.Objects;
 /**
  * An adapter that presents a {@link HttpRequest} from a {@link HttpServletRequest}.
  */
-final class HttpServletRequestHttpRequest implements HttpRequest {
+final class HttpRequestJavaxServletHttpServletRequest implements HttpRequest {
 
-    static HttpServletRequestHttpRequest with(final HttpServletRequest request) {
+    static HttpRequestJavaxServletHttpServletRequest with(final HttpServletRequest request) {
         Objects.requireNonNull(request, "request");
 
-        return new HttpServletRequestHttpRequest(request);
+        return new HttpRequestJavaxServletHttpServletRequest(request);
     }
 
-    private HttpServletRequestHttpRequest(final HttpServletRequest request) {
+    private HttpRequestJavaxServletHttpServletRequest(final HttpServletRequest request) {
         super();
         this.request = request;
-        this.headers = HttpServletRequestHttpRequestHeadersMap.with(request);
-        this.parameters = HttpServletRequestHttpRequestParametersMap.with(
+        this.headers = HttpRequestJavaxServletHttpServletRequestHeadersMap.with(request);
+        this.parameters = HttpRequestJavaxServletHttpServletRequestParametersMap.with(
             request.getParameterMap()
         );
     }
@@ -112,7 +112,7 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
         return this.headers;
     }
 
-    private final HttpServletRequestHttpRequestHeadersMap headers;
+    private final HttpRequestJavaxServletHttpServletRequestHeadersMap headers;
 
     @Override
     public byte[] body() {
@@ -153,7 +153,7 @@ final class HttpServletRequestHttpRequest implements HttpRequest {
         return this.parameters;
     }
 
-    private final HttpServletRequestHttpRequestParametersMap parameters;
+    private final HttpRequestJavaxServletHttpServletRequestParametersMap parameters;
 
     @Override
     public List<String> parameterValues(final HttpRequestParameterName parameterName) {
