@@ -25,8 +25,6 @@ import walkingkooka.net.http.HttpProtocolVersion;
 import walkingkooka.net.http.HttpTransport;
 import walkingkooka.reflect.PublicStaticHelper;
 
-import javax.servlet.http.HttpServletRequest;
-
 public final class HttpRequests implements PublicStaticHelper {
 
     /**
@@ -96,10 +94,18 @@ public final class HttpRequests implements PublicStaticHelper {
     }
 
     /**
+     * {@see HttpRequestJakartaServletHttpServletRequest}
+     */
+    @GwtIncompatible
+    public static HttpRequest jakartaServletHttpServletRequest(final jakarta.servlet.http.HttpServletRequest request) {
+        return HttpRequestJakartaServletHttpServletRequest.with(request);
+    }
+
+    /**
      * {@see HttpRequestJavaxServletHttpServletRequest}
      */
     @GwtIncompatible
-    public static HttpRequest javaxServletHttpServletRequest(final HttpServletRequest request) {
+    public static HttpRequest javaxServletHttpServletRequest(final javax.servlet.http.HttpServletRequest request) {
         return HttpRequestJavaxServletHttpServletRequest.with(request);
     }
 
