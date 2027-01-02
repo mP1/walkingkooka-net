@@ -37,9 +37,9 @@ import java.util.Enumeration;
 import java.util.Locale;
 import java.util.Map;
 
-abstract class FakeHttpServletRequest implements HttpServletRequest {
+abstract class FakeJavaxServletHttpServletRequest implements HttpServletRequest {
 
-    FakeHttpServletRequest() {
+    FakeJavaxServletHttpServletRequest() {
         super();
     }
 

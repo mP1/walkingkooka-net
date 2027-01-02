@@ -72,7 +72,7 @@ public final class HttpRequestJavaxServletHttpServletRequestHeadersMapEntrySetTe
     }
 
     private HttpServletRequest request() {
-        return new FakeHttpServletRequest() {
+        return new FakeJavaxServletHttpServletRequest() {
 
             @Override
             public Enumeration<String> getHeaders(final String header) {

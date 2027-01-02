@@ -137,7 +137,7 @@ public final class HttpRequestJavaxServletHttpServletRequestTest extends HttpSer
         this.checkEquals(
             text,
             HttpRequestJavaxServletHttpServletRequest.with(
-                new FakeHttpServletRequest() {
+                new FakeJavaxServletHttpServletRequest() {
 
                     @Override
                     public String getHeader(final String header) {
@@ -222,7 +222,7 @@ public final class HttpRequestJavaxServletHttpServletRequestTest extends HttpSer
     private HttpRequestJavaxServletHttpServletRequest createRequest(final String url) {
         final int queryStringStart = url.indexOf('?');
 
-        return HttpRequestJavaxServletHttpServletRequest.with(new FakeHttpServletRequest() {
+        return HttpRequestJavaxServletHttpServletRequest.with(new FakeJavaxServletHttpServletRequest() {
 
             @Override
             public boolean isSecure() {
