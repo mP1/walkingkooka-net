@@ -103,7 +103,7 @@ public final class HttpRequestJavaxServletHttpServletRequestHeadersMapTest exten
     }
 
     private HttpServletRequest request() {
-        return new FakeHttpServletRequest() {
+        return new FakeJavaxServletHttpServletRequest() {
 
             @Override
             public String getHeader(final String header) {
